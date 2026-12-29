@@ -582,4 +582,420 @@
       background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
       font-size: 9.5px;
-      font-weight: 8
+      font-weight: 800;
+      padding: 11px 5px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .pill-btn.primary { flex: 1.35; color: var(--coral); }
+    .pill-btn:active { transform: scale(0.96); }
+
+    /* Modals */
+    .modal-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(27, 21, 38, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-height: 78%;
+      background: var(--cream);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { font-size: 17px; font-weight: 800; }
+    .close-btn {
+      border: none;
+      background: var(--purple-soft);
+      color: var(--purple);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #DFD5F5;
+      background: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FFFFFF;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(31, 23, 42, 0.05);
+    }
+    .member-row .mn { font-size: 14px; font-weight: 800; }
+    .member-row .ma { font-size: 10px; font-weight: 800; color: var(--purple); background: var(--purple-soft); padding: 3px 9px; border-radius: 99px; }
+    .jump-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(31, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- SLIDE 1: THE COVER -->
+    <section class="slide active" id="slide-0" data-title="1. The Cover">
+      <div class="cover-stage">
+        <div class="pol p-spin"><img data-asset="june" alt="Sunset Spin" /></div>
+        <div class="pol p-box"><img data-asset="may" alt="Boxing Crew" /><div class="cap">Boxing Crew!</div></div>
+
+        <div class="logo-wrap">
+          <img data-asset="logo" alt="Sweat & Supper Logo" />
+        </div>
+
+        <div class="yir-banner">
+          <span class="yr">2026</span>
+          <div class="big">YEAR IN REVIEW</div>
+          <div class="sub">APRIL – DECEMBER • 9 MONTHS • 29 MOMS • 3 LATE NIGHTS</div>
+        </div>
+
+        <div class="pol p-yoga"><img data-asset="july" alt="Yoga" /><div class="cap">Yoga w/ Courtney & Melissa</div></div>
+        <div class="pol p-aqua"><img data-asset="september" alt="Aqua Aerobics" /><div class="cap">Aqua Aerobics w/ Katie</div></div>
+
+        <div class="sticker st-9"><b>9</b><span>EVENTS</span></div>
+        <div class="sticker st-1"><b>1</b>WALK IN<br>THE RAIN!</div>
+
+        <div class="pol p-barre"><img data-asset="october" alt="Barre" /><div class="cap">Barre</div></div>
+        <div class="pol p-late"><img data-asset="novAfter" alt="Late Night Crew" /><div class="cap">Sunset Spin!</div></div>
+
+        <div class="sticker st-3"><b>3</b>AFTER-<br>HOURS</div>
+        <div class="sticker st-crew">THE<br>LATE-NIGHT<br>CREW</div>
+
+        <div class="pol p-pine"><img data-asset="sepLunch" alt="Pine & Crane" /><div class="cap">Pine & Crane</div></div>
+        <div class="pol p-aerial"><img data-asset="decGroup" alt="Aerial Fitness" /><div class="cap">Aerial Fitness</div></div>
+
+        <div class="hint-pill">TAP TO EXPLORE STORY • SWIPE FOR STATS</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: THE MONTHLY RECAP -->
+    <section class="slide" data-title="2. The Monthly Recap">
+      <div class="mini-head">
+        <div class="mini-logo">sweat<br>supper</div>
+        <div class="mini-title">The Monthly Recap</div>
+      </div>
+      <div class="slide-h">9 MONTHS OF<br>SWEAT &amp; SUPPER</div>
+      <div class="cal-wrap" id="calGrid"></div>
+    </section>
+
+    <!-- SLIDE 3: AFTER HOURS & SUPERLATIVES -->
+    <section class="slide" data-title="3. After Hours & Archetypes">
+      <div class="mini-head">
+        <div class="mini-logo">sweat<br>supper</div>
+        <div class="mini-title">The Late Nights &amp; Superlatives</div>
+      </div>
+      <div class="slide-h">AFTER HOURS:<br>THE LATE-NIGHT CREW</div>
+
+      <div class="route-box">
+        <div class="stop">
+          <div class="stop-dot">🎵</div>
+          <div class="dt">8/21</div>
+          <div class="nm">Dots Karaoke</div>
+        </div>
+        <div class="stop mid">
+          <div class="stop-dot">📍</div>
+          <div class="dt">10/9</div>
+          <div class="nm">The Brixton</div>
+        </div>
+        <div class="stop">
+          <div class="stop-dot">🌧️</div>
+          <div class="dt">11/13</div>
+          <div class="nm">The GasLite<br>(rain walk!)</div>
+        </div>
+      </div>
+
+      <div class="ah-grid">
+        <div class="ah-card l">
+          <img data-asset="novAfter" alt="The Streak Starter" />
+          <span class="ah-badge">The Streak Starter</span>
+          <div class="ah-names">Never misses a drop</div>
+        </div>
+        <div class="ah-card r">
+          <img data-asset="octDinner" alt="Karaoke Icons" />
+          <span class="ah-badge lav">Karaoke Icons</span>
+          <div class="ah-names">First to grab the mic</div>
+        </div>
+        <div class="ah-card l">
+          <img data-asset="sepLunch" alt="Waitlist Warriors" />
+          <span class="ah-badge coral">Waitlist Warriors</span>
+          <div class="ah-names">Refreshing till it opens</div>
+        </div>
+        <div class="ah-card r">
+          <img data-asset="novDinner" alt="Triple Threat" />
+          <span class="ah-badge">Triple Threat</span>
+          <div class="ah-names">Sweat, supper &amp; late night</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 2027 FORECAST -->
+    <section class="slide" data-title="4. 2027 Forecast">
+      <div class="mini-head">
+        <div class="mini-logo">sweat<br>supper</div>
+        <div class="mini-title">Club Forecast &amp; Cheers to 2027!</div>
+      </div>
+      <div class="slide-h">2027 FORECAST:<br>WHAT THE DATA SAYS</div>
+
+      <div class="f-sec">Fun Workout Forecasts</div>
+      <div class="icon-row">
+        <div class="icon-card"><span class="em">🤸‍♀️</span><span class="lb">Reformer &amp;<br>Bungee</span></div>
+        <div class="icon-card"><span class="em">🔥</span><span class="lb">Trampoline<br>Cardio</span></div>
+        <div class="icon-card"><span class="em">💦</span><span class="lb">Heated<br>Sculpt</span></div>
+      </div>
+
+      <div class="f-sec">Food Forecasts</div>
+      <div class="icon-row">
+        <div class="icon-card"><span class="em">🍕</span><span class="lb">Wood-Fired<br>Pizza &amp; Wine</span></div>
+        <div class="icon-card"><span class="em">🌮</span><span class="lb">Spicy Margs<br>&amp; Tacos</span></div>
+        <div class="icon-card"><span class="em">🍜</span><span class="lb">Noodles in<br>Leggings</span></div>
+      </div>
+
+      <div class="hero-pol">
+        <img data-asset="decCandid" alt="Sweat & Supper Crew" />
+      </div>
+      <div class="cheers-line">CHEERS TO THE BEST CREW • HERE'S TO 2027!</div>
+    </section>
+
+    <!-- SLIDE 5: THE 29-MOM ROSTER -->
+    <section class="slide" data-title="5. The 2026 Crew (29 Moms)">
+      <div class="mini-head">
+        <div class="mini-logo">sweat<br>supper</div>
+        <div class="mini-title">The 2026 Crew</div>
+      </div>
+      <div class="slide-h">29 MOMS.<br>ONE UNSTOPPABLE 2026.</div>
+      <p style="text-align:center;font-size:12px;color:var(--muted);font-weight:600;">Tap any name to see her 2026 archetype badge.</p>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </section>
+
+    <!-- BOTTOM PILL NAVIGATION -->
+    <div class="bottom-bar">
+      <button class="pill-btn" id="prevBtn">◀ Prev</button>
+      <button class="pill-btn primary" id="findBtn">Find My Card</button>
+      <button class="pill-btn" id="timeBtn">Timeline</button>
+      <button class="pill-btn" id="nextBtn">Next ▶</button>
+    </div>
+
+    <!-- MODAL: FIND MY CARD -->
+    <div class="modal-bg" id="findModal">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h3>Find My Card (29 Moms)</h3>
+          <button class="close-btn" data-close="findModal">×</button>
+        </div>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search your first name..." />
+        <div id="memberResults"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: TIMELINE -->
+    <div class="modal-bg" id="timeModal">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h3>Jump to Slide</h3>
+          <button class="close-btn" data-close="timeModal">×</button>
+        </div>
+        <div id="jumpList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const asset = (filename) => encodeURI(filename);
+
+    // Exact GitHub filenames (converted HEICs set to .jpeg)
+    const ASSETS = {
+      logo: asset("Sweat Supper Logo.png"),
+      april: asset("April Group - Reformer Pilates - Sunset Core.jpg"),
+      may: asset("May Group - Boxing - Churchill Boxing.jpeg"),
+      june: asset("June Group - Spin - Aviator Nation RIDE.jpg"),
+      july: asset("July Group - Yoga with Courtney and Melissa.jpg"),
+      august: asset("August Group - Pvolve.jpeg"),
+      september: asset("September Group - Aqua Aerobics with Katie W.jpg"),
+      sepLunch: asset("September - Lunch - Pine and Crane.jpg"),
+      october: asset("October Group - Barre - The Bar Method.jpg"),
+      octDinner: asset("October Dinner - A Votre Santé.jpg"),
+      november: asset("November Group - Butt Workout - BÜNDA.jpg"),
+      novDinner: asset("November Dinner - Milo and Olive.jpeg"),
+      novAfter: asset("November Afterhours - Gaslite.jpg"),
+      decGroup: asset("December Group - Aerial Fitness - AIR.jpeg"),
+      decCandid: asset("December Candid.jpeg")
+    };
+
+    const CALENDAR = [
+      { month: "April", title: "Pilates at\nSunset Core", img: ASSETS.april },
+      { month: "May", title: "Boxing at\nChurchill", img: ASSETS.may },
+      { month: "June", title: "Spin at\nAviator Nation", img: ASSETS.june },
+      { month: "July", title: "Yoga w/ Courtney\n& Melissa", img: ASSETS.july },
+      { month: "August", title: "Pvolve +\nPinot", img: ASSETS.august, stamp: { text: "8/21\nDots\nKaraoke", cls: "gold" } },
+      { month: "September", title: "Aqua Aerobics\nw/ Katie W.", img: ASSETS.september },
+      { month: "October", title: "Barre at\nThe Bar Method", img: ASSETS.october, stamp: { text: "10/9\nThe\nBrixton", cls: "pink" } },
+      { month: "November", title: "BÜNDA +\nMilo & Olive", img: ASSETS.november, stamp: { text: "11/13\nGasLite\nRain Walk", cls: "lav" } },
+      { month: "December", title: "Aerial\nFitness", img: ASSETS.decGroup }
+    ];
+
+    const MEMBERS = [
+      { name: "Vanessa", arch: "The Streak Starter" },
+      { name: "Melissa", arch: "Triple Threat" },
+      { name: "Courtney", arch: "Triple Threat" },
+      { name: "Kristi", arch: "Karaoke Icons" },
+      { name: "Alyssa", arch: "The Streak Starter" },
+      { name: "Michelle", arch: "The Streak Starter" },
+      { name: "Jing", arch: "Waitlist Warriors" },
+      { name: "Bianca", arch: "Triple Threat" },
+      { name: "Rong", arch: "Waitlist Warriors" },
+      { name: "Sarah", arch: "The Streak Starter" },
+      { name: "Alice", arch: "Waitlist Warriors" },
+      { name: "Kristin", arch: "Triple Threat" },
+      { name: "Katie D.", arch: "Waitlist Warriors" },
+      { name: "Katie W.", arch: "Karaoke Icons" },
+      { name: "Jennifer", arch: "Waitlist Warriors" },
+      { name: "Lorraine", arch: "Triple Threat" },
+      { name: "Alessia", arch: "Waitlist Warriors" },
+      { name: "Kate", arch: "The Streak Starter" },
+      { name: "Ann", arch: "Waitlist Warriors" },
+      { name: "Karen", arch: "Triple Threat" },
+      { name: "Patricia", arch: "Waitlist Warriors" },
+      { name: "Allie", arch: "Triple Threat" },
+      { name: "Ashley", arch: "Waitlist Warriors" },
+      { name: "Heather", arch: "The Streak Starter" },
+      { name: "Shannon", arch: "Waitlist Warriors" },
+      { name: "Araceli", arch: "Triple Threat" },
+      { name: "Marianna", arch: "Waitlist Warriors" },
+      { name: "Rachael", arch: "Karaoke Icons" },
+      { name: "Danica", arch: "Waitlist Warriors" }
+    ];
+
+    // Hydrate images
+    document.querySelectorAll("[data-asset]").forEach((img) => {
+      const key = img.getAttribute("data-asset");
+      if (ASSETS[key]) img.src = ASSETS[key];
+    });
+
+    // Build Slide 2 3x3 Calendar Grid with Late-Night Stamps
+    const calGrid = document.getElementById("calGrid");
+    CALENDAR.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "cal-item";
+      const stampHtml = item.stamp
+        ? `<div class="stamp ${item.stamp.cls}">${item.stamp.text.replace(/\n/g, "<br>")}</div>`
+        : "";
+      card.innerHTML = `${stampHtml}<img src="${item.img}" alt="${item.month}" /><div class="m">${item.month}</div><div class="d">${item.title.replace(/\n/g, "<br>")}</div>`;
+      calGrid.appendChild(card);
+    });
+
+    // Build Slide 5 Roster Pills
+    const rosterGrid = document.getElementById("rosterGrid");
+    MEMBERS.forEach((m) => {
+      const btn = document.createElement("button");
+      btn.className = "name-pill";
+      btn.textContent = m.name;
+      btn.addEventListener("click", () => {
+        document.getElementById("searchInput").value = m.name;
+        renderMembers(m.name);
+        openModal("findModal");
+      });
+      rosterGrid.appendChild(btn);
+    });
+
+    // Member Search
+    const memberResults = document.getElementById("memberResults");
+    function renderMembers(query = "") {
+      const q = query.trim().toLowerCase();
+      memberResults.innerHTML = "";
+      MEMBERS.filter((m) => m.name.toLowerCase().includes(q)).forEach((m) => {
+        const row = document.createElement("div");
+        row.className = "member-row";
+        row.innerHTML = `<span class="mn">${m.name}</span><span class="ma">${m.arch}</span>`;
+        memberResults.appendChild(row);
+      });
+    }
+    renderMembers();
+    document.getElementById("searchInput").addEventListener("input", (e) => renderMembers(e.target.value));
+
+    // Slide Engine
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progressBar = document.getElementById("progressBar");
+    const jumpList = document.getElementById("jumpList");
+
+    slides.forEach((s, i) => {
+      const seg = document.createElement("div");
+      seg.className = "prog-seg";
+      seg.innerHTML = `<div class="prog-fill"></div>`;
+      progressBar.appendChild(seg);
+
+      const jb = document.createElement("button");
+      jb.className = "jump-btn";
+      jb.textContent = s.getAttribute("data-title") || `Slide ${i + 1}`;
+      jb.addEventListener("click", () => { goTo(i); closeModal("timeModal"); });
+      jumpList.appendChild(jb);
+    });
+
+    const progSegs = Array.from(progressBar.children);
+    let current = 0;
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      current = idx;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      progSegs.forEach((seg, i) => seg.classList.toggle("done", i <= idx));
+    }
+    goTo(0);
+
+    document.getElementById("prevBtn").addEventListener("click", () => goTo(current - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goTo(current + 1));
+
+    // Modals
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    document.getElementById("findBtn").addEventListener("click", () => openModal("findModal"));
+    document.getElementById("timeBtn").addEventListener("click", () => openModal("timeModal"));
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+    document.querySelectorAll(".modal-bg").forEach((bg) => {
+      bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+    });
+  </script>
+</body>
+</html>
