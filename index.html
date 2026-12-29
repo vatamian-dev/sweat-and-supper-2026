@@ -4,18 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sweat & Supper — 2026 Year in Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #FFF8EE;
+      --cream: #FBF6EE;
+      --paper: #FFFBF4;
       --coral: #FF3B2E;
       --pink-top: #FF93A5;
       --pink-mid: #FF6B81;
       --pink-bot: #F45B8B;
       --purple: #7B52FF;
-      --lavender: #F0E9FF;
-      --ink: #221B2E;
-      --muted: #655C73;
-      --card: #FFFFFF;
+      --purple-soft: #E9E0FF;
+      --yellow: #FFE066;
+      --ink: #1F172A;
+      --muted: #655B73;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -23,7 +27,7 @@
     body {
       background: #1B1526;
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -40,12 +44,12 @@
       max-height: 932px;
       background: var(--cream);
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
 
     @media (min-width: 480px) {
       #app {
-        height: 92vh;
+        height: 94vh;
         aspect-ratio: 9 / 16;
         border-radius: 32px;
       }
@@ -54,7 +58,7 @@
     /* Progress Bars */
     .progress-bar {
       position: absolute;
-      top: 12px;
+      top: 10px;
       left: 12px;
       right: 12px;
       display: flex;
@@ -66,15 +70,11 @@
       flex: 1;
       height: 3.5px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
       overflow: hidden;
     }
-    .prog-fill {
-      height: 100%;
-      width: 0%;
-      background: #FFFFFF;
-      border-radius: 99px;
-    }
+    .prog-fill { height: 100%; width: 0%; background: #FFFFFF; border-radius: 99px; }
     .prog-seg.done .prog-fill { width: 100%; }
 
     /* Slides */
@@ -83,303 +83,492 @@
       inset: 0;
       display: none;
       flex-direction: column;
-      padding: 40px 18px 84px;
+      padding: 28px 14px 78px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      background: var(--cream);
     }
     .slide.active { display: flex; }
 
-    .theme-cover {
-      background: linear-gradient(180deg, var(--pink-top) 0%, var(--pink-mid) 50%, var(--pink-bot) 100%);
-      padding: 28px 14px 86px;
+    /* Top mini header inside Slides 2-5 */
+    .mini-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .theme-cream { background: var(--cream); color: var(--ink); }
-    .theme-lavender { background: var(--lavender); color: var(--ink); }
-    .theme-purple { background: var(--purple); color: #FFFFFF; }
-    .theme-coral { background: var(--coral); color: #FFFFFF; }
-
-    /* Typography */
-    .eyebrow {
+    .mini-logo {
+      background: var(--coral);
+      color: #FFFFFF;
+      font-family: "Fredoka", sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 0.95;
+      padding: 5px 8px;
+      border-radius: 50%;
+      text-align: center;
+      transform: rotate(-6deg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .mini-title {
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--purple);
-      margin-bottom: 6px;
-    }
-    .theme-purple .eyebrow, .theme-coral .eyebrow { color: rgba(255, 255, 255, 0.85); }
-
-    h1 {
-      font-size: 30px;
-      line-height: 1.05;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-    h2 {
-      font-size: 24px;
-      line-height: 1.08;
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-    p.sub {
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-    .theme-purple p.sub, .theme-coral p.sub { color: rgba(255, 255, 255, 0.9); }
-
-    /* SLIDE 1: COVER */
-    .cover-logo {
-      display: block;
-      width: 68%;
-      max-width: 240px;
-      margin: 4px auto 8px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
-      position: relative;
-      z-index: 10;
-    }
-    .cover-banner {
-      background: #FFFFFF;
       color: var(--ink);
-      text-align: center;
-      padding: 8px 14px;
-      border-radius: 14px;
-      transform: rotate(-2deg);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-      margin: 0 auto 14px;
-      max-width: 92%;
-      position: relative;
-      z-index: 10;
-    }
-    .cover-banner .yr {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--coral);
-      letter-spacing: 0.06em;
-    }
-    .cover-banner .title {
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      margin: 2px 0;
-    }
-    .cover-banner .meta {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      text-transform: uppercase;
+      opacity: 0.7;
     }
 
-    .cover-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 10px;
-      padding: 4px 4px 12px;
+    /* Headings */
+    .slide-h {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 26px;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-align: center;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
+
+    /* =========================================
+       SLIDE 1: SCRAPBOOK COLLAGE COVER
+       ========================================= */
+    #slide-0 {
+      background: linear-gradient(180deg, var(--pink-top) 0%, var(--pink-mid) 48%, var(--pink-bot) 100%);
+      padding: 22px 8px 78px;
+      overflow-x: hidden;
+    }
+
+    .cover-stage {
+      position: relative;
+      width: 100%;
+      min-height: 700px;
+      flex: 1;
+    }
+
+    /* Shared Polaroid Style */
     .pol {
       background: #FFFFFF;
-      padding: 6px 6px 24px;
-      border-radius: 6px;
-      box-shadow: 0 10px 22px rgba(34, 27, 46, 0.22);
-      position: relative;
+      padding: 5px 5px 22px;
+      border-radius: 3px;
+      box-shadow: 0 10px 22px rgba(31, 23, 42, 0.24);
+      position: absolute;
+      z-index: 2;
     }
     .pol img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
       object-fit: cover;
-      border-radius: 3px;
       display: block;
-      background: var(--lavender);
+      border-radius: 2px;
+      background: #F0E9FF;
     }
     .pol .cap {
       position: absolute;
-      bottom: 5px;
-      left: 4px;
-      right: 4px;
+      bottom: 2px;
+      left: 3px;
+      right: 3px;
       text-align: center;
-      font-size: 10px;
-      font-weight: 800;
+      font-family: "Caveat", cursive;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--ink);
+      line-height: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .pol.r-l { transform: rotate(-2.5deg); }
-    .pol.r-r { transform: rotate(2.5deg); }
-    .pol.r-l2 { transform: rotate(-1.5deg); }
-    .pol.r-r2 { transform: rotate(1.8deg); }
 
-    .badge-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 2px 0 12px;
-      position: relative;
-      z-index: 10;
+    /* Exact Slide 1 Positions */
+    .p-spin   { top: 2px;   left: -6px;  width: 53%; height: 152px; transform: rotate(-6deg);  z-index: 2; padding-bottom: 8px; }
+    .p-box    { top: 10px;  right: -8px; width: 53%; height: 152px; transform: rotate(7deg);   z-index: 3; padding-bottom: 24px; }
+    .p-yoga   { top: 276px; left: -4px;  width: 51%; height: 138px; transform: rotate(-5deg);  z-index: 3; }
+    .p-aqua   { top: 278px; right: -4px; width: 51%; height: 138px; transform: rotate(5deg);   z-index: 4; }
+    .p-barre  { top: 416px; left: 2px;   width: 50%; height: 140px; transform: rotate(-4deg);  z-index: 3; }
+    .p-late   { top: 418px; right: -2px; width: 51%; height: 140px; transform: rotate(4deg);   z-index: 4; }
+    .p-pine   { top: 556px; left: -4px;  width: 49%; height: 132px; transform: rotate(-5deg);  z-index: 2; }
+    .p-aerial { top: 554px; right: -4px; width: 49%; height: 132px; transform: rotate(6deg);   z-index: 3; }
+
+    /* Center Logo & Banner */
+    .logo-wrap {
+      position: absolute;
+      top: 98px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68%;
+      max-width: 265px;
+      z-index: 12;
+      text-align: center;
+      pointer-events: none;
     }
-    .stat-pill {
-      background: #FFFFFF;
-      color: var(--purple);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 5px 10px;
-      border-radius: 99px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .logo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
     }
 
-    /* SLIDE 2: 3x3 MONTHLY TIMELINE */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .cal-card {
+    .yir-banner {
+      position: absolute;
+      top: 204px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 92%;
       background: #FFFFFF;
       border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(34, 27, 46, 0.08);
-      display: flex;
-      flex-direction: column;
+      padding: 6px 10px 7px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      z-index: 14;
     }
-    .cal-card img {
+    .yir-banner .yr {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--coral);
+      font-family: "Fredoka", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 0 8px;
+      border-radius: 99px;
+      position: absolute;
+      top: -13px;
+      left: 14px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .yir-banner .big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #2B1723;
+      line-height: 1.05;
+    }
+    .yir-banner .sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Corner Sticker Badges */
+    .sticker {
+      position: absolute;
+      z-index: 16;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      text-align: center;
+      line-height: 0.95;
+      pointer-events: none;
+    }
+    .st-9 {
+      top: 392px; left: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 4px 8px;
+      border-radius: 10px;
+      transform: rotate(-8deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .st-9 b { font-size: 20px; display: block; color: var(--coral); }
+    .st-9 span { font-size: 9px; letter-spacing: 0.04em; }
+
+    .st-1 {
+      top: 382px; right: 8px;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 5px 8px;
+      border-radius: 10px;
+      transform: rotate(6deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      font-size: 8.5px;
+    }
+    .st-1 b { font-size: 16px; display: block; }
+
+    .st-3 {
+      top: 528px; left: 8px;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 5px 8px;
+      border-radius: 10px;
+      transform: rotate(-6deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      font-size: 8px;
+    }
+    .st-3 b { font-size: 16px; display: block; }
+
+    .st-crew {
+      top: 522px; right: 6px;
+      background: var(--purple);
+      color: #FFFFFF;
+      padding: 5px 9px;
+      border-radius: 10px;
+      transform: rotate(4deg);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      font-size: 9.5px;
+    }
+
+    .hint-pill {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(6px);
+      color: var(--ink);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 99px;
+      z-index: 20;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    /* =========================================
+       SLIDE 2: 9-MONTH TIMELINE + STAMPS
+       ========================================= */
+    .cal-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 8px;
+      margin-top: 6px;
+      padding-bottom: 12px;
+    }
+    .cal-item {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 4px;
+      padding: 4px 4px 10px;
+      box-shadow: 0 6px 14px rgba(31, 23, 42, 0.12);
+      text-align: center;
+      z-index: 2;
+    }
+    .cal-item img {
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      background: var(--lavender);
+      border-radius: 2px;
       display: block;
+      margin-bottom: 5px;
+      background: var(--purple-soft);
     }
-    .cal-meta { padding: 5px 4px 6px; text-align: center; }
-    .cal-month {
-      font-size: 10px;
-      font-weight: 900;
-      color: var(--coral);
-      text-transform: uppercase;
-    }
-    .cal-title {
-      font-size: 9px;
-      font-weight: 700;
+    .cal-item .m {
+      font-size: 11px;
+      font-weight: 800;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.05;
     }
+    .cal-item .d {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.15;
+      margin-top: 1px;
+    }
+    .stamp {
+      position: absolute;
+      top: -12px;
+      right: -8px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 7.5px;
+      font-weight: 800;
+      line-height: 1.05;
+      padding: 4px;
+      transform: rotate(10deg);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+      border: 2px solid #FFFFFF;
+      z-index: 5;
+    }
+    .stamp.gold { background: var(--yellow); color: var(--ink); }
+    .stamp.pink { background: #FFD1DC; color: #7D1B3B; transform: rotate(-10deg); }
+    .stamp.lav  { background: var(--purple-soft); color: #3D1F99; }
 
-    /* SLIDE 3: AFTER HOURS & ARCHETYPES */
-    .route-row {
+    /* =========================================
+       SLIDE 3: AFTER HOURS & ARCHETYPES
+       ========================================= */
+    .route-box {
+      position: relative;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      background: #FFFFFF;
-      border-radius: 16px;
-      padding: 12px 10px;
-      margin: 10px 0 14px;
-      box-shadow: 0 6px 16px rgba(34, 27, 46, 0.07);
+      align-items: flex-start;
+      margin: 6px 2px 16px;
+      padding-top: 10px;
+    }
+    .route-box::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 16%;
+      right: 16%;
+      height: 3px;
+      background: var(--purple);
+      border-radius: 99px;
+      z-index: 1;
+    }
+    .stop {
+      position: relative;
+      z-index: 2;
+      flex: 1;
       text-align: center;
     }
-    .route-stop { flex: 1; }
-    .route-stop .dt { font-size: 10px; font-weight: 900; color: var(--coral); }
-    .route-stop .nm { font-size: 11px; font-weight: 800; color: var(--ink); margin-top: 2px; }
-    .route-arrow { color: var(--purple); font-weight: 900; font-size: 14px; }
+    .stop-dot {
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 4px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .stop.mid .stop-dot { border-color: var(--coral); }
+    .stop .dt { font-size: 11px; font-weight: 800; color: var(--ink); }
+    .stop .nm { font-size: 9.5px; font-weight: 600; color: var(--muted); line-height: 1.15; }
 
-    .arch-grid {
+    .ah-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 14px 10px;
+      padding: 4px;
     }
-    .arch-card {
+    .ah-card {
+      position: relative;
       background: #FFFFFF;
-      color: var(--ink);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: 0 6px 16px rgba(34, 27, 46, 0.08);
+      padding: 6px 6px 10px;
+      border-radius: 4px;
+      box-shadow: 0 8px 18px rgba(31, 23, 42, 0.16);
+      text-align: center;
     }
-    .arch-card .tag {
+    .ah-card.l { transform: rotate(-2.5deg); }
+    .ah-card.r { transform: rotate(2.5deg); }
+    .ah-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+      margin-bottom: 6px;
+      background: var(--purple-soft);
+    }
+    .ah-badge {
       display: inline-block;
-      background: var(--lavender);
-      color: var(--purple);
+      background: var(--yellow);
+      color: var(--ink);
       font-size: 9px;
-      font-weight: 900;
+      font-weight: 800;
       padding: 3px 8px;
       border-radius: 99px;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
     }
-    .arch-card .title { font-size: 13px; font-weight: 900; margin-bottom: 4px; }
-    .arch-card .desc { font-size: 11px; line-height: 1.3; color: var(--muted); font-weight: 600; }
-
-    .photo-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .photo-pair img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 6px 16px rgba(34, 27, 46, 0.12);
-      background: var(--lavender);
+    .ah-badge.lav { background: var(--purple-soft); color: #3D1F99; }
+    .ah-badge.coral { background: #FFD6D1; color: #9E1C14; }
+    .ah-names {
+      font-family: "Caveat", cursive;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
     }
 
-    /* SLIDE 4: 2027 FORECAST */
-    .forecast-grid {
+    /* =========================================
+       SLIDE 4: 2027 FORECAST
+       ========================================= */
+    .f-sec {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--muted);
+      margin: 10px 0 8px;
+    }
+    .icon-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin: 10px 0 14px;
+      margin-bottom: 10px;
     }
-    .f-card {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .icon-card {
+      background: #FFFFFF;
       border-radius: 14px;
       padding: 12px 6px;
       text-align: center;
-      font-size: 11px;
-      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(31, 23, 42, 0.07);
     }
-    .f-photo {
+    .icon-card .em { font-size: 26px; display: block; margin-bottom: 5px; }
+    .icon-card .lb { font-size: 10.5px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+
+    .hero-pol {
+      background: #FFFFFF;
+      padding: 7px 7px 14px;
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(31, 23, 42, 0.18);
+      transform: rotate(-1.5deg);
+      margin: 12px 4px 10px;
+    }
+    .hero-pol img {
       width: 100%;
-      height: 185px;
+      height: 190px;
       object-fit: cover;
-      border-radius: 16px;
-      border: 4px solid #FFFFFF;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      display: block;
+      border-radius: 2px;
+      background: var(--purple-soft);
+    }
+    .cheers-line {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink);
       margin-top: 8px;
-      background: var(--lavender);
     }
 
-    /* SLIDE 5: ROSTER & CHEERS */
+    /* =========================================
+       SLIDE 5: 29-MOM ROSTER
+       ========================================= */
     .roster-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin: 12px 0 16px;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
     }
     .name-pill {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      border: 1.5px solid #E5DAFA;
+      color: var(--ink);
       font-size: 12px;
       font-weight: 800;
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 99px;
       cursor: pointer;
+      box-shadow: 0 3px 8px rgba(31, 23, 42, 0.06);
     }
-    .name-pill:active { background: #FFFFFF; color: var(--coral); }
+    .name-pill:active { background: var(--coral); color: #FFFFFF; border-color: var(--coral); }
 
-    /* Bottom Navigation Bar */
+    /* =========================================
+       BOTTOM PILL NAVIGATION
+       ========================================= */
     .bottom-bar {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       left: 10px;
       right: 10px;
       display: flex;
@@ -392,407 +581,5 @@
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 11px 6px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-    .pill-btn.primary {
-      flex: 1.35;
-      color: var(--coral);
-    }
-    .pill-btn:active { transform: scale(0.96); }
-
-    /* Modals */
-    .modal-bg {
-      position: absolute;
-      inset: 0;
-      background: rgba(27, 21, 38, 0.68);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      z-index: 100;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-sheet {
-      width: 100%;
-      max-height: 78%;
-      background: var(--cream);
-      border-radius: 24px 24px 0 0;
-      padding: 18px 18px 24px;
-      overflow-y: auto;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .modal-head h3 { font-size: 18px; font-weight: 900; }
-    .close-btn {
-      border: none;
-      background: var(--lavender);
-      color: var(--purple);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .search-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #DFD5F5;
-      background: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      outline: none;
-    }
-    .member-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #FFFFFF;
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      box-shadow: 0 2px 8px rgba(34, 27, 46, 0.05);
-    }
-    .member-row .mn { font-size: 14px; font-weight: 800; }
-    .member-row .ma { font-size: 10px; font-weight: 800; color: var(--purple); background: var(--lavender); padding: 3px 8px; border-radius: 99px; }
-
-    .jump-btn {
-      width: 100%;
-      text-align: left;
-      border: none;
-      background: #FFFFFF;
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(34, 27, 46, 0.05);
-    }
-  </style>
-</head>
-<body>
-  <div id="app">
-    <div class="progress-bar" id="progressBar"></div>
-
-    <!-- SLIDE 1: THE COVER -->
-    <section class="slide theme-cover active" data-title="1. The Cover">
-      <img class="cover-logo" data-asset="logo" alt="Sweat & Supper Logo" />
-
-      <div class="cover-banner">
-        <div class="yr">2026</div>
-        <div class="title">YEAR IN REVIEW</div>
-        <div class="meta">April – December • 9 Months • 29 Moms • 3 Late Nights</div>
-      </div>
-
-      <div class="badge-row">
-        <span class="stat-pill">9 Events</span>
-        <span class="stat-pill">3 After-Hours</span>
-        <span class="stat-pill">1 Walk in the Rain!</span>
-      </div>
-
-      <div class="cover-grid">
-        <div class="pol r-l"><img data-asset="june" alt="Sunset Spin" /><div class="cap">Sunset Spin!</div></div>
-        <div class="pol r-r"><img data-asset="may" alt="Boxing Crew" /><div class="cap">Boxing Crew!</div></div>
-        <div class="pol r-r2"><img data-asset="july" alt="Yoga w/ Courtney & Melissa" /><div class="cap">Yoga w/ Courtney & Melissa</div></div>
-        <div class="pol r-l2"><img data-asset="september" alt="Aqua Aerobics w/ Katie W." /><div class="cap">Aqua Aerobics w/ Katie</div></div>
-        <div class="pol r-l"><img data-asset="october" alt="Barre" /><div class="cap">Barre</div></div>
-        <div class="pol r-r"><img data-asset="novAfter" alt="The Late-Night Crew" /><div class="cap">The Late-Night Crew</div></div>
-        <div class="pol r-r2"><img data-asset="sepLunch" alt="Pine & Crane" /><div class="cap">Pine & Crane</div></div>
-        <div class="pol r-l2"><img data-asset="decGroup" alt="Aerial Fitness" /><div class="cap">Aerial Fitness</div></div>
-      </div>
-    </section>
-
-    <!-- SLIDE 2: 9-MONTH TIMELINE -->
-    <section class="slide theme-lavender" data-title="2. 9 Months of Sweat & Supper">
-      <div class="eyebrow">April – December 2026</div>
-      <h2>9 Months of Sweat & Supper</h2>
-      <p class="sub">Nine studios, zero excuses, and all good vibes.</p>
-      <div class="cal-grid" id="calGrid"></div>
-    </section>
-
-    <!-- SLIDE 3: AFTER HOURS & ARCHETYPES -->
-    <section class="slide theme-cream" data-title="3. After Hours & Archetypes">
-      <div class="eyebrow">The Late Nights & Superlatives</div>
-      <h2>After Hours: The Late-Night Crew</h2>
-      <div class="route-row">
-        <div class="route-stop"><div class="dt">8/21</div><div class="nm">Dots Karaoke</div></div>
-        <div class="route-arrow">→</div>
-        <div class="route-stop"><div class="dt">10/9</div><div class="nm">The Brixton</div></div>
-        <div class="route-arrow">→</div>
-        <div class="route-stop"><div class="dt">11/13</div><div class="nm">The GasLite</div></div>
-      </div>
-
-      <div class="arch-grid">
-        <div class="arch-card">
-          <span class="tag">Archetype 1</span>
-          <div class="title">The Streak Starter</div>
-          <div class="desc">Never misses a monthly drop and keeps the whole crew moving.</div>
-        </div>
-        <div class="arch-card">
-          <span class="tag">Archetype 2</span>
-          <div class="title">Triple Threat</div>
-          <div class="desc">Shows up for the workout, the dinner, and the late-night round.</div>
-        </div>
-        <div class="arch-card">
-          <span class="tag">Archetype 3</span>
-          <div class="title">Karaoke Icons</div>
-          <div class="desc">First to grab the mic and turn a Thursday night into a concert.</div>
-        </div>
-        <div class="arch-card">
-          <span class="tag">Archetype 4</span>
-          <div class="title">Waitlist Warriors</div>
-          <div class="desc">Refreshing the sign-up link until that last spot opens up.</div>
-        </div>
-      </div>
-
-      <div class="photo-pair">
-        <img data-asset="novAfter" alt="The GasLite" />
-        <img data-asset="octDinner" alt="A Votre Santé Dinner" />
-      </div>
-    </section>
-
-    <!-- SLIDE 4: 2027 FORECAST -->
-    <section class="slide theme-purple" data-title="4. 2027 Forecast">
-      <div class="eyebrow">Club Forecast & Cheers to 2027!</div>
-      <h1>2027 Forecast:<br>What the Data Says</h1>
-
-      <div class="eyebrow" style="margin-top:10px;">Workout Forecasts</div>
-      <div class="forecast-grid">
-        <div class="f-card">Reformer & Bungee</div>
-        <div class="f-card">Trampoline Cardio</div>
-        <div class="f-card">Heated Sculpt</div>
-      </div>
-
-      <div class="eyebrow">Food Forecasts</div>
-      <div class="forecast-grid">
-        <div class="f-card">Wood-Fired Pizza & Wine</div>
-        <div class="f-card">Spicy Margs & Tacos</div>
-        <div class="f-card">Noodles in Leggings</div>
-      </div>
-
-      <img class="f-photo" data-asset="sepLunch" alt="Pine & Crane Crew" />
-    </section>
-
-    <!-- SLIDE 5: THE 29-MOM ROSTER -->
-    <section class="slide theme-coral" data-title="5. The 2026 Crew (29 Moms)">
-      <div class="eyebrow">Cheers to the Best Crew</div>
-      <h1>29 Moms.<br>One Unstoppable 2026.</h1>
-      <p class="sub">Tap any name below to view her 2026 archetype badge.</p>
-      <div class="roster-grid" id="rosterGrid"></div>
-    </section>
-
-    <!-- BOTTOM PILL NAVIGATION -->
-    <div class="bottom-bar">
-      <button class="pill-btn" id="prevBtn">◀ Prev</button>
-      <button class="pill-btn primary" id="findBtn">Find My Card</button>
-      <button class="pill-btn" id="timeBtn">Timeline</button>
-      <button class="pill-btn" id="nextBtn">Next ▶</button>
-    </div>
-
-    <!-- MODAL: FIND MY CARD -->
-    <div class="modal-bg" id="findModal">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <h3>Find My Card (29 Moms)</h3>
-          <button class="close-btn" data-close="findModal">×</button>
-        </div>
-        <input class="search-input" id="searchInput" type="text" placeholder="Search your first name..." />
-        <div id="memberResults"></div>
-      </div>
-    </div>
-
-    <!-- MODAL: TIMELINE -->
-    <div class="modal-bg" id="timeModal">
-      <div class="modal-sheet">
-        <div class="modal-head">
-          <h3>Jump to Slide</h3>
-          <button class="close-btn" data-close="timeModal">×</button>
-        </div>
-        <div id="jumpList"></div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const asset = (filename) => encodeURI(filename);
-
-    // Exact GitHub filenames (converted files set to .jpeg)
-    const ASSETS = {
-      logo: asset("Sweat Supper Logo.png"),
-      april: asset("April Group - Reformer Pilates - Sunset Core.jpg"),
-      may: asset("May Group - Boxing - Churchill Boxing.jpeg"),
-      june: asset("June Group - Spin - Aviator Nation RIDE.jpg"),
-      july: asset("July Group - Yoga with Courtney and Melissa.jpg"),
-      august: asset("August Group - Pvolve.jpeg"),
-      september: asset("September Group - Aqua Aerobics with Katie W.jpg"),
-      sepLunch: asset("September - Lunch - Pine and Crane.jpg"),
-      october: asset("October Group - Barre - The Bar Method.jpg"),
-      octDinner: asset("October Dinner - A Votre Santé.jpg"),
-      november: asset("November Group - Butt Workout - BÜNDA.jpg"),
-      novDinner: asset("November Dinner - Milo and Olive.jpeg"),
-      novAfter: asset("November Afterhours - Gaslite.jpg"),
-      decGroup: asset("December Group - Aerial Fitness - AIR.jpeg"),
-      decCandid: asset("December Candid.jpeg")
-    };
-
-    // 9-Month Calendar Data
-    const CALENDAR = [
-      { month: "April", title: "Pilates • Sunset Core", img: ASSETS.april },
-      { month: "May", title: "Boxing • Churchill", img: ASSETS.may },
-      { month: "June", title: "Spin • Aviator Nation", img: ASSETS.june },
-      { month: "July", title: "Yoga w/ Courtney & Melissa", img: ASSETS.july },
-      { month: "August", title: "Pvolve", img: ASSETS.august },
-      { month: "September", title: "Aqua Aerobics • Katie W.", img: ASSETS.september },
-      { month: "October", title: "Barre • The Bar Method", img: ASSETS.october },
-      { month: "November", title: "BÜNDA", img: ASSETS.november },
-      { month: "December", title: "Aerial Fitness", img: ASSETS.decGroup }
-    ];
-
-    // 29 First-Name-Only Roster (Katie D. / Katie W.) + 4 Approved Archetypes
-    const ARCHETYPES = [
-      "The Streak Starter",
-      "Triple Threat",
-      "Karaoke Icons",
-      "Waitlist Warriors"
-    ];
-
-    const MEMBERS = [
-      { name: "Vanessa", arch: "The Streak Starter" },
-      { name: "Melissa", arch: "Triple Threat" },
-      { name: "Courtney", arch: "Triple Threat" },
-      { name: "Kristi", arch: "Karaoke Icons" },
-      { name: "Alyssa", arch: "The Streak Starter" },
-      { name: "Michelle", arch: "The Streak Starter" },
-      { name: "Jing", arch: "Waitlist Warriors" },
-      { name: "Bianca", arch: "Triple Threat" },
-      { name: "Rong", arch: "Waitlist Warriors" },
-      { name: "Sarah", arch: "The Streak Starter" },
-      { name: "Alice", arch: "Waitlist Warriors" },
-      { name: "Kristin", arch: "Triple Threat" },
-      { name: "Katie D.", arch: "Waitlist Warriors" },
-      { name: "Katie W.", arch: "Karaoke Icons" },
-      { name: "Jennifer", arch: "Waitlist Warriors" },
-      { name: "Lorraine", arch: "Triple Threat" },
-      { name: "Alessia", arch: "Waitlist Warriors" },
-      { name: "Kate", arch: "The Streak Starter" },
-      { name: "Ann", arch: "Waitlist Warriors" },
-      { name: "Karen", arch: "Triple Threat" },
-      { name: "Patricia", arch: "Waitlist Warriors" },
-      { name: "Allie", arch: "Triple Threat" },
-      { name: "Ashley", arch: "Waitlist Warriors" },
-      { name: "Heather", arch: "The Streak Starter" },
-      { name: "Shannon", arch: "Waitlist Warriors" },
-      { name: "Araceli", arch: "Triple Threat" },
-      { name: "Marianna", arch: "Waitlist Warriors" },
-      { name: "Rachael", arch: "Karaoke Icons" },
-      { name: "Danica", arch: "Waitlist Warriors" }
-    ];
-
-    // Hydrate image src attributes
-    document.querySelectorAll("[data-asset]").forEach((img) => {
-      const key = img.getAttribute("data-asset");
-      if (ASSETS[key]) img.src = ASSETS[key];
-    });
-
-    // Build 3x3 Calendar Grid
-    const calGrid = document.getElementById("calGrid");
-    CALENDAR.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "cal-card";
-      card.innerHTML = `<img src="${item.img}" alt="${item.month}" /><div class="cal-meta"><div class="cal-month">${item.month}</div><div class="cal-title">${item.title}</div></div>`;
-      calGrid.appendChild(card);
-    });
-
-    // Build Slide 5 Roster Pills
-    const rosterGrid = document.getElementById("rosterGrid");
-    MEMBERS.forEach((m) => {
-      const btn = document.createElement("button");
-      btn.className = "name-pill";
-      btn.textContent = m.name;
-      btn.addEventListener("click", () => {
-        document.getElementById("searchInput").value = m.name;
-        renderMembers(m.name);
-        openModal("findModal");
-      });
-      rosterGrid.appendChild(btn);
-    });
-
-    // Build Member Search List
-    const memberResults = document.getElementById("memberResults");
-    function renderMembers(query = "") {
-      const q = query.trim().toLowerCase();
-      memberResults.innerHTML = "";
-      MEMBERS.filter((m) => m.name.toLowerCase().includes(q)).forEach((m) => {
-        const row = document.createElement("div");
-        row.className = "member-row";
-        row.innerHTML = `<span class="mn">${m.name}</span><span class="ma">${m.arch}</span>`;
-        memberResults.appendChild(row);
-      });
-    }
-    renderMembers();
-    document.getElementById("searchInput").addEventListener("input", (e) => renderMembers(e.target.value));
-
-    // Slide Engine
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const progressBar = document.getElementById("progressBar");
-    const jumpList = document.getElementById("jumpList");
-
-    slides.forEach((s, i) => {
-      const seg = document.createElement("div");
-      seg.className = "prog-seg";
-      seg.innerHTML = `<div class="prog-fill"></div>`;
-      progressBar.appendChild(seg);
-
-      const jb = document.createElement("button");
-      jb.className = "jump-btn";
-      jb.textContent = s.getAttribute("data-title") || `Slide ${i + 1}`;
-      jb.addEventListener("click", () => {
-        goTo(i);
-        closeModal("timeModal");
-      });
-      jumpList.appendChild(jb);
-    });
-
-    const progSegs = Array.from(progressBar.children);
-    let current = 0;
-
-    function goTo(idx) {
-      if (idx < 0 || idx >= slides.length) return;
-      current = idx;
-      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-      progSegs.forEach((seg, i) => seg.classList.toggle("done", i <= idx));
-    }
-    goTo(0);
-
-    document.getElementById("prevBtn").addEventListener("click", () => goTo(current - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => goTo(current + 1));
-
-    // Modals
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    document.getElementById("findBtn").addEventListener("click", () => openModal("findModal"));
-    document.getElementById("timeBtn").addEventListener("click", () => openModal("timeModal"));
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
-    });
-    document.querySelectorAll(".modal-bg").forEach((bg) => {
-      bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
-    });
-  </script>
-</body>
-</html>
+      font-size: 9.5px;
+      font-weight: 8
