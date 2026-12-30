@@ -234,27 +234,27 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 18px 14px 16px;
+      padding: 16px 15px 18px;
       background-color: var(--cream);
-      background-image: radial-gradient(rgba(31, 23, 42, 0.16) 1.25px, transparent 1.25px);
+      background-image: radial-gradient(rgba(31, 23, 42, 0.15) 1.25px, transparent 1.25px);
       background-size: 16px 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       overflow: hidden;
     }
 
     .s7-bars {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      margin-bottom: 8px;
+      gap: 5px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
     }
 
     .s7-bar {
       height: 5px;
       border-radius: 999px;
-      background: rgba(31, 23, 42, 0.18);
+      background: rgba(31, 23, 42, 0.16);
     }
 
     .s7-bar.active {
@@ -265,44 +265,35 @@
       position: relative;
       text-align: center;
       z-index: 2;
-    }
-
-    .s7-doodle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      padding: 0 8px;
-      margin-bottom: 2px;
-      opacity: 0.92;
+      flex-shrink: 0;
+      margin-bottom: 14px;
     }
 
     .s7-title {
       margin: 0;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.02em;
       text-transform: uppercase;
     }
 
     .s7-name-pill {
       display: inline-block;
-      margin-top: 6px;
-      padding: 4px 14px;
+      margin-top: 8px;
+      padding: 5px 16px;
       background: #fff;
       border: 2px solid var(--ink);
       border-radius: 999px;
       box-shadow: 0 3px 0 var(--ink);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
     }
 
     .s7-stitch {
       position: relative;
       flex: 1;
-      margin: 10px 0 6px;
-      padding: 12px 10px;
+      padding: 16px 13px;
       background: var(--card-cream);
       border-radius: 22px;
       border: 2px solid var(--ink);
@@ -311,56 +302,75 @@
       outline-offset: -7px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      justify-content: space-between;
+      justify-content: space-evenly;
+      gap: 11px;
     }
 
     .s7-tape {
       position: absolute;
-      width: 66px;
-      height: 18px;
-      border: 1.5px solid rgba(31, 23, 42, 0.28);
+      width: 64px;
+      height: 19px;
+      opacity: 0.78;
+      border-radius: 2px;
       z-index: 3;
       pointer-events: none;
+      box-shadow: 0 1px 2px rgba(31, 23, 42, 0.08);
     }
 
-    .s7-tape.t-tl { background: #FF9B94; top: -7px; left: 14px; transform: rotate(-12deg); }
-    .s7-tape.t-tr { background: #C8B8FF; top: -7px; right: 14px; transform: rotate(13deg); }
-    .s7-tape.t-bl { background: #FFE680; bottom: -7px; left: 18px; transform: rotate(10deg); }
-    .s7-tape.t-br { background: #A7F3D0; bottom: -7px; right: 18px; transform: rotate(-10deg); }
+    .s7-tape.t-tl { background: rgba(255, 138, 128, 0.85); top: -8px; left: 16px; transform: rotate(-11deg); }
+    .s7-tape.t-tr { background: rgba(186, 168, 255, 0.85); top: -8px; right: 16px; transform: rotate(11deg); }
+    .s7-tape.t-bl { background: rgba(255, 224, 102, 0.9); bottom: -8px; left: 22px; transform: rotate(8deg); }
+    .s7-tape.t-br { background: rgba(153, 246, 228, 0.9); bottom: -8px; right: 22px; transform: rotate(-8deg); }
 
     .s7-card {
-      flex: 1;
-      border-radius: 15px;
-      padding: 9px 11px;
+      border-radius: 16px;
+      padding: 14px 15px;
       border: 2px solid var(--ink);
       box-shadow: 0 3px 0 var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: 5px;
     }
 
-    .s7-card.att { background: var(--yellow-bg); transform: rotate(-0.6deg); }
-    .s7-card.sup { background: var(--peach-bg); transform: rotate(0.6deg); }
-    .s7-card.wrk { background: var(--lavender-bg); transform: rotate(-0.5deg); }
-    .s7-card.din { background: var(--mint-bg); transform: rotate(0.5deg); }
+    .s7-card.att { background: var(--yellow-bg); }
+    .s7-card.sup { background: var(--peach-bg); }
+    .s7-card.wrk { background: var(--lavender-bg); }
+    .s7-card.din { background: var(--mint-bg); }
 
     .s7-tag {
       display: inline-block;
       align-self: flex-start;
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--ink);
       color: #fff;
-      margin-bottom: 3px;
     }
 
-    .s7-headline { font-size: 12.5px; font-weight: 800; margin-bottom: 2px; line-height: 1.15; }
-    .s7-body { font-size: 9.8px; line-height: 1.3; color: #2B2338; }
+    .s7-headline {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    .s7-body {
+      font-size: 11.4px;
+      line-height: 1.42;
+      color: #2B2338;
+    }
+
+    .s7-meta {
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #5A5168;
+      letter-spacing: 0.02em;
+    }
 
     .nav-controls,
     .export-controls {
@@ -401,18 +411,20 @@
       pointer-events: none;
     }
 
-    #exportStageWrapper .slide7-canvas { padding: 48px 38px 42px; background-size: 38px 38px; }
-    #exportStageWrapper .s7-bars { gap: 10px; margin-bottom: 18px; }
+    #exportStageWrapper .slide7-canvas { padding: 44px 36px 46px; background-size: 38px 38px; }
+    #exportStageWrapper .s7-bars { gap: 12px; margin-bottom: 34px; }
     #exportStageWrapper .s7-bar { height: 12px; }
-    #exportStageWrapper .s7-doodle-row { font-size: 40px; padding: 0 18px; margin-bottom: 6px; }
-    #exportStageWrapper .s7-title { font-size: 56px; }
-    #exportStageWrapper .s7-name-pill { font-size: 30px; padding: 10px 30px; margin-top: 14px; border-width: 4px; box-shadow: 0 6px 0 var(--ink); }
-    #exportStageWrapper .s7-stitch { margin: 24px 0 10px; padding: 28px 24px; border-radius: 48px; border-width: 4px; box-shadow: 0 12px 0 var(--ink); outline-width: 4px; outline-offset: -16px; gap: 18px; }
-    #exportStageWrapper .s7-tape { width: 150px; height: 42px; top: -16px; }
-    #exportStageWrapper .s7-card { border-radius: 32px; padding: 22px 26px; border-width: 4px; box-shadow: 0 7px 0 var(--ink); }
-    #exportStageWrapper .s7-tag { font-size: 20px; padding: 5px 15px; margin-bottom: 8px; }
-    #exportStageWrapper .s7-headline { font-size: 32px; margin-bottom: 6px; }
-    #exportStageWrapper .s7-body { font-size: 24px; line-height: 1.32; }
+    #exportStageWrapper .s7-header { margin-bottom: 34px; }
+    #exportStageWrapper .s7-title { font-size: 58px; }
+    #exportStageWrapper .s7-name-pill { font-size: 30px; padding: 12px 34px; margin-top: 18px; border-width: 4px; box-shadow: 0 7px 0 var(--ink); }
+    #exportStageWrapper .s7-stitch { padding: 38px 32px; border-radius: 50px; border-width: 4px; box-shadow: 0 14px 0 var(--ink); outline-width: 4px; outline-offset: -17px; gap: 26px; }
+    #exportStageWrapper .s7-tape { width: 152px; height: 44px; top: -18px; }
+    #exportStageWrapper .s7-tape.t-bl, #exportStageWrapper .s7-tape.t-br { top: auto; bottom: -18px; }
+    #exportStageWrapper .s7-card { border-radius: 34px; padding: 32px 36px; border-width: 4px; box-shadow: 0 8px 0 var(--ink); gap: 12px; }
+    #exportStageWrapper .s7-tag { font-size: 21px; padding: 6px 20px; }
+    #exportStageWrapper .s7-headline { font-size: 36px; }
+    #exportStageWrapper .s7-body { font-size: 27px; line-height: 1.44; }
+    #exportStageWrapper .s7-meta { font-size: 22px; margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -514,7 +526,7 @@
         suppers: ["Cosetta", "Heavy Handed", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
         superlative: "Karaoke Icon — Brought big vocals and steady attendance.",
         workout2027: { title: "Rhythm Cycling", reason: "Keeps your Aviator Nation RIDE cadence sharp with upper-body tracks." },
-        meal2027: { title: " scallion Pancake & Sesame Tofu Plate", reason: "Crispy, shareable comfort food before encore songs." }
+        meal2027: { title: "Scallion Pancake & Sesame Tofu Plate", reason: "Crispy, shareable comfort food before encore songs." }
       },
       "Katie W.": {
         events: 6,
@@ -592,7 +604,7 @@
       "Ashley": { events: 2, workouts: ["Spin", "BÜNDA"], suppers: ["Heavy Handed", "Milo & Olive"], superlative: "Cameo Queen — Great momentum when in town.", workout2027: { title: "Sprint Intervals", reason: "Matches your Spin and BÜNDA pace." }, meal2027: { title: "Pesto Zucchini & Chickpea Bowl", reason: "Fresh, filling post-ride dinner." } },
       "Shannon": { events: 1, workouts: ["Pilates"], suppers: ["Cosetta"], superlative: "Opening Day Cameo — Kicked off the spring season.", workout2027: { title: "Spring Reformer Tune-Up", reason: "A fresh nod to opening day." }, meal2027: { title: "Lemon Ricotta-Free Pasta", reason: "Bright Italian recovery plate." } },
       "Araceli": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Summer Cameo — Brought calm energy to the table.", workout2027: { title: "Sunrise Vinyasa", reason: "Carries your calm Yoga energy into 2027." }, meal2027: { title: "Basil Tomato Bruschetta", reason: "Light, sunny table bite." } },
-      "Marianna": { events: 1, workouts: ["Aqua Aerobics"], suppers: ["Pine & Crane"], superlative: "Waitlist Warrior — Stood by for every last-minute opening.", workout2027: { title: "Lap & Kickboard Session", reason: "Builds on your Aqua Aerobics cameo." }, meal2027: { title: " scallion Oil Rice Bowl", reason: "Warm, comforting post-pool dinner." } },
+      "Marianna": { events: 1, workouts: ["Aqua Aerobics"], suppers: ["Pine & Crane"], superlative: "Waitlist Warrior — Stood by for every last-minute opening.", workout2027: { title: "Lap & Kickboard Session", reason: "Builds on your Aqua Aerobics cameo." }, meal2027: { title: "Scallion Oil Rice Bowl", reason: "Warm, comforting post-pool dinner." } },
       "Rachael": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Cameo Queen — Unforgettable summer drop-in.", workout2027: { title: "Sculpted Flow", reason: "Adds a touch of strength to your Yoga drop-in." }, meal2027: { title: "Roasted Pepper & Herb Pasta", reason: "Vibrant supper after class." } },
       "Danica": { events: 1, workouts: ["Aerial Fitness"], suppers: ["Don Antonio's"], superlative: "Finale Flyer — Closed out 2026 flying high.", workout2027: { title: "Aerial Sling Intro", reason: "Keeps your finale momentum going in 2027." }, meal2027: { title: "Black Bean & Grilled Veggie Burrito", reason: "Hearty fuel after flying high." } }
     };
@@ -629,12 +641,8 @@
 
       return `
         <div class="slide7-canvas">
+          <div class="s7-bars">${barsHTML}</div>
           <div class="s7-header">
-            <div class="s7-bars">${barsHTML}</div>
-            <div class="s7-doodle-row">
-              <span>🏋️‍♀️ ✨</span>
-              <span>🥂 🎤 🍜</span>
-            </div>
             <h2 class="s7-title">Your 2026 Recap &amp; 2027</h2>
             <div class="s7-name-pill">${name} · ${m.events}/9 Events</div>
           </div>
@@ -647,6 +655,7 @@
               <span class="s7-tag">2026 Attendance</span>
               <div class="s7-headline">Workouts &amp; Suppers</div>
               <div class="s7-body"><strong>Sweat:</strong> ${m.workouts.join(", ")}<br/><strong>Supper:</strong> ${m.suppers.join(", ")}</div>
+              <div class="s7-meta">${m.workouts.length} workouts · ${m.suppers.length} suppers</div>
             </div>
             <div class="s7-card sup">
               <span class="s7-tag">Personal Superlative</span>
