@@ -309,17 +309,17 @@
       position: absolute;
       width: 64px;
       height: 19px;
-      opacity: 0.78;
+      opacity: 0.92;
       border-radius: 2px;
       z-index: 3;
       pointer-events: none;
       box-shadow: 0 1px 2px rgba(31, 23, 42, 0.08);
     }
 
-    .s7-tape.t-tl { background: rgba(255, 138, 128, 0.85); top: -8px; left: 16px; transform: rotate(-11deg); }
-    .s7-tape.t-tr { background: rgba(186, 168, 255, 0.85); top: -8px; right: 16px; transform: rotate(11deg); }
-    .s7-tape.t-bl { background: rgba(255, 224, 102, 0.9); bottom: -8px; left: 22px; transform: rotate(8deg); }
-    .s7-tape.t-br { background: rgba(153, 246, 228, 0.9); bottom: -8px; right: 22px; transform: rotate(-8deg); }
+    .s7-tape.t-tl { background: #FF9C94; top: -8px; left: 16px; transform: rotate(-11deg); }
+    .s7-tape.t-tr { background: #C5B6FF; top: -8px; right: 16px; transform: rotate(11deg); }
+    .s7-tape.t-bl { background: #FFE678; bottom: -8px; left: 22px; transform: rotate(8deg); }
+    .s7-tape.t-br { background: #A7F3D0; bottom: -8px; right: 22px; transform: rotate(-8deg); }
 
     .s7-card {
       border-radius: 16px;
@@ -425,14 +425,20 @@
       pointer-events: none;
     }
 
-    #exportStageWrapper .slide7-canvas { padding: 44px 36px 46px; background-size: 38px 38px; }
+    #exportStageWrapper .slide7-canvas {
+      width: 1080px;
+      height: 1920px;
+      background-color: #FBF6EE;
+      padding: 44px 36px 46px;
+      background-size: 38px 38px;
+    }
     #exportStageWrapper .s7-bars { gap: 12px; margin-bottom: 34px; }
     #exportStageWrapper .s7-bar { height: 12px; }
     #exportStageWrapper .s7-header { margin-bottom: 34px; }
     #exportStageWrapper .s7-title { font-size: 58px; }
     #exportStageWrapper .s7-name-pill { font-size: 30px; padding: 12px 34px; margin-top: 18px; border-width: 4px; box-shadow: 0 7px 0 var(--ink); }
     #exportStageWrapper .s7-stitch { padding: 38px 32px; border-radius: 50px; border-width: 4px; box-shadow: 0 14px 0 var(--ink); outline-width: 4px; outline-offset: -17px; gap: 26px; }
-    #exportStageWrapper .s7-tape { width: 152px; height: 44px; top: -18px; }
+    #exportStageWrapper .s7-tape { width: 152px; height: 44px; top: -18px; opacity: 1; }
     #exportStageWrapper .s7-tape.t-bl, #exportStageWrapper .s7-tape.t-br { top: auto; bottom: -18px; }
     #exportStageWrapper .s7-card { border-radius: 34px; padding: 32px 36px; border-width: 4px; box-shadow: 0 8px 0 var(--ink); gap: 12px; }
     #exportStageWrapper .s7-tag { font-size: 21px; padding: 6px 20px; }
@@ -483,7 +489,7 @@
     </section>
   </div>
 
-  <!-- Offscreen 1080x1920 renderer for Slide 7 PNG export -->
+  <!-- Offscreen 1080x1920 renderer for Slide 7 export -->
   <div id="exportStageWrapper" aria-hidden="true"></div>
 
   <script>
@@ -637,12 +643,42 @@
     async function renderSlide7Canvas() {
       exportStageWrapper.innerHTML = buildSlide7HTML(currentMember);
       const target = exportStageWrapper.firstElementChild;
-      return html2canvas(target, {
+
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+      const captured = await html2canvas(target, {
         width: 1080,
         height: 1920,
+        windowWidth: 1080,
+        windowHeight: 1920,
         scale: 1,
         useCORS: true,
+        allowTaint: false,
         backgroundColor: "#FBF6EE"
+      });
+
+      const opaque = document.createElement("canvas");
+      opaque.width = 1080;
+      opaque.height = 1920;
+      const ctx = opaque.getContext("2d");
+      ctx.fillStyle = "#FBF6EE";
+      ctx.fillRect(0, 0, 1080, 1920);
+      ctx.drawImage(captured, 0, 0, 1080, 1920);
+      return opaque;
+    }
+
+    function canvasToJpegBlob(canvas, quality = 0.95) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (!blob || blob.size === 0) {
+            reject(new Error("Empty Slide 7 image buffer"));
+            return;
+          }
+          resolve(blob);
+        }, "image/jpeg", quality);
       });
     }
 
@@ -656,8 +692,8 @@
         files.push(new File([blob], filename, { type: blob.type || "image/jpeg" }));
       }
       const s7Canvas = await renderSlide7Canvas();
-      const s7Blob = await new Promise((resolve) => s7Canvas.toBlob(resolve, "image/png"));
-      files.push(new File([s7Blob], `Slide 7 - ${currentMember}.png`, { type: "image/png" }));
+      const s7Blob = await canvasToJpegBlob(s7Canvas, 0.95);
+      files.push(new File([s7Blob], `Slide 7 - ${currentMember}.jpg`, { type: "image/jpeg" }));
       return files;
     }
 
@@ -723,8 +759,8 @@
           triggerDownload(blob, filename);
         } else {
           const s7Canvas = await renderSlide7Canvas();
-          const blob = await new Promise((resolve) => s7Canvas.toBlob(resolve, "image/png"));
-          triggerDownload(blob, `Slide 7 - ${currentMember}.png`);
+          const blob = await canvasToJpegBlob(s7Canvas, 0.95);
+          triggerDownload(blob, `Slide 7 - ${currentMember}.jpg`);
         }
         statusNote.textContent = `Saved Slide ${currentSlide}!`;
       } catch (err) {
