@@ -116,4 +116,571 @@
 
     select {
       width: 100%;
-      padding:
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--violet);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Viewer */
+    .viewer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .viewer.active {
+      display: flex;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill-btn {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .progress-seg {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(31, 23, 42, 0.16);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .progress-seg.done {
+      background: var(--ink);
+    }
+
+    .progress-seg.active {
+      background: var(--coral);
+    }
+
+    /* 9:16 Story Frame */
+    .story-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      box-shadow: 0 10px 0 var(--ink);
+      background: var(--cream);
+    }
+
+    .story-stage img.slide-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Dynamic Slide 7 (also used as offscreen 1080x1920 export target) */
+    .slide7-canvas {
+      width: 100%;
+      height: 100%;
+      padding: 28px 20px 22px;
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(31, 23, 42, 0.14) 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s7-header {
+      text-align: center;
+    }
+
+    .s7-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .s7-name-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .s7-stitch {
+      flex: 1;
+      margin: 12px 0;
+      padding: 12px;
+      background: var(--card-cream);
+      border-radius: 22px;
+      border: 2px solid rgba(31, 23, 42, 0.14);
+      outline: 2px dashed var(--stitch);
+      outline-offset: -8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: center;
+    }
+
+    .s7-card {
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1.5px solid rgba(31, 23, 42, 0.22);
+    }
+
+    .s7-card.att { background: var(--yellow-bg); }
+    .s7-card.sup { background: var(--peach-bg); }
+    .s7-card.wrk { background: var(--lavender-bg); }
+    .s7-card.din { background: var(--mint-bg); }
+
+    .s7-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .s7-headline {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .s7-body {
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: #2B2338;
+    }
+
+    .s7-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s7-nav-pill {
+      flex: 1;
+      text-align: center;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .export-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-export {
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 4px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-export.single {
+      background: var(--butter);
+      color: var(--ink);
+    }
+
+    .btn-export.zip {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .btn-export:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .status-note {
+      font-size: 12px;
+      text-align: center;
+      color: #4B4358;
+      min-height: 18px;
+    }
+
+    /* Hidden 1080x1920 export stage */
+    #exportStageWrapper {
+      position: fixed;
+      left: -99999px;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    #exportStageWrapper .slide7-canvas {
+      padding: 96px 68px 78px;
+      background-size: 42px 42px;
+    }
+    #exportStageWrapper .s7-title { font-size: 62px; }
+    #exportStageWrapper .s7-name-pill { font-size: 32px; padding: 12px 34px; margin-top: 18px; }
+    #exportStageWrapper .s7-stitch { margin: 34px 0; padding: 34px; border-radius: 52px; gap: 24px; outline-width: 5px; outline-offset: -20px; }
+    #exportStageWrapper .s7-card { border-radius: 34px; padding: 28px 34px; border-width: 3px; }
+    #exportStageWrapper .s7-tag { font-size: 22px; padding: 6px 16px; border-radius: 14px; margin-bottom: 10px; }
+    #exportStageWrapper .s7-headline { font-size: 34px; margin-bottom: 8px; }
+    #exportStageWrapper .s7-body { font-size: 26px; line-height: 1.38; }
+    #exportStageWrapper .s7-nav-pill { font-size: 28px; padding: 20px 28px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Step 1: Name Selector Landing -->
+    <section id="gateScreen" class="gate-card">
+      <div class="tape coral"></div>
+      <div class="tape lavender"></div>
+      <div class="tape yellow"></div>
+      <div class="badge">Sweat &amp; Supper · 2026</div>
+      <h1>Year in Review</h1>
+      <p class="gate-sub">Pick your name to unlock Slides 1–6 plus your personalized Slide 7 recap &amp; 2027 predictions.</p>
+      <label for="memberSelect">Select your name</label>
+      <select id="memberSelect"></select>
+      <button id="revealBtn" class="btn-primary" type="button">Reveal My Recap →</button>
+    </section>
+
+    <!-- Step 2: 7-Slide Story Viewer -->
+    <section id="viewerScreen" class="viewer" aria-live="polite">
+      <div class="top-bar">
+        <button id="switchNameBtn" class="pill-btn" type="button">↺ Switch Name</button>
+        <span id="slideCounter">Slide 1 of 7</span>
+      </div>
+
+      <div id="progressRow" class="progress-row"></div>
+
+      <div id="storyStage" class="story-stage"></div>
+
+      <div class="nav-controls">
+        <button id="prevBtn" class="pill-btn" type="button">← PREV</button>
+        <button id="nextBtn" class="pill-btn" type="button">NEXT →</button>
+      </div>
+
+      <div class="export-controls">
+        <button id="saveCurrentBtn" class="btn-export single" type="button">Save This Slide</button>
+        <button id="downloadZipBtn" class="btn-export zip" type="button">Download All 7 (.zip)</button>
+      </div>
+
+      <div id="statusNote" class="status-note"></div>
+    </section>
+  </div>
+
+  <!-- Offscreen 1080x1920 renderer for Slide 7 PNG export -->
+  <div id="exportStageWrapper" aria-hidden="true"></div>
+
+  <script>
+    // Static slide filenames in repo root: Slide 1.jpeg ... Slide 6.jpeg
+    const getSlidePath = (num) => encodeURI(`Slide ${num}.jpeg`);
+
+    const WORKOUT_PREDICTIONS = {
+      aerial: { title: "Indoor Bouldering", reason: "Aerial Fitness sparked big heights—time to test your grip on the wall." },
+      sculpt: { title: "Heated Sculpt", reason: "Pilates, Barre, and BÜNDA energy points straight to a warm mat flow." },
+      cardio: { title: "Dance Cardio", reason: "Spin, Boxing, and karaoke stamina set you up for high-beat choreography." },
+      mindful: { title: "Sunset Reformer & Stretch", reason: "Yoga and Pvolve balance means strong core control in 2027." }
+    };
+
+    const DINNER_PREDICTIONS = {
+      asian: { title: "Korean BBQ", reason: "After Pine & Crane noodles, communal tabletop grilling is calling." },
+      med: { title: "Mediterranean", reason: "Fresh mezze and coastal plates pair right with A Votre Santé." },
+      mex: { title: "Thai Street Food", reason: "Bold, bright flavors fit right alongside Don Antonio's nights." },
+      italian: { title: "Handmade Pasta Night", reason: "Cosetta and Milo & Olive prove you never miss a good carb table." }
+    };
+
+    // Roster of 29 members (update any individual's 2026 events/superlative as needed)
+    const MEMBERS = {
+      "Vanessa": { events: 9, workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Pvolve", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Piccolo", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Host & Karaoke Icon — Organized all 9 events and owned the mic after-hours.", wKey: "aerial", dKey: "asian" },
+      "Melissa": { events: 9, workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Pvolve", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Piccolo", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "The 100% Club & Triple Threat — 9/9 events, 3/3 after-hours, and led class.", wKey: "sculpt", dKey: "italian" },
+      "Kristi": { events: 7, workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Heavy Handed", "Piccolo", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Karaoke Icon — Core regular who kept the after-hours energy alive.", wKey: "cardio", dKey: "asian" },
+      "Courtney": { events: 7, workouts: ["Pilates", "Boxing", "Yoga", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "The Waterfront Venice", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "The Triple Threat (Teacher) — Hosted & led Yoga and showed up all year.", wKey: "mindful", dKey: "med" },
+      "Alyssa": { events: 7, workouts: ["Pilates", "Boxing", "Spin", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "The Triple Threat (Teacher) — Led Pilates and anchored the crew.", wKey: "sculpt", dKey: "italian" },
+      "Jing": { events: 6, workouts: ["Pilates", "Spin", "Yoga", "Aqua Aerobics", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Heavy Handed", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Karaoke Icon — Brought big vocals and steady attendance.", wKey: "cardio", dKey: "asian" },
+      "Katie W.": { events: 6, workouts: ["Pilates", "Yoga", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "The Triple Threat (Teacher) & Karaoke Icon — Hosted Aqua Aerobics.", wKey: "mindful", dKey: "asian" },
+      "Rong": { events: 6, workouts: ["Boxing", "Spin", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Le Great Outdoor", "Heavy Handed", "The Waterfront Venice", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "Steady Crew — Six events strong across sweats and suppers.", wKey: "aerial", dKey: "asian" },
+      "Bianca": { events: 6, workouts: ["Pilates", "Boxing", "Yoga", "Pvolve", "Barre", "BÜNDA"], suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Table Regular — Reliable presence from spring through fall.", wKey: "sculpt", dKey: "med" },
+      "Sarah": { events: 6, workouts: ["Spin", "Yoga", "Pvolve", "Aqua Aerobics", "BÜNDA", "Aerial Fitness"], suppers: ["Heavy Handed", "Piccolo", "The Waterfront Venice", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "All-Weather Supporter — Showed up through workouts and dinners alike.", wKey: "cardio", dKey: "med" },
+      "Michelle": { events: 5, workouts: ["Pilates", "Boxing", "Yoga", "Barre", "BÜNDA"], suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "A Votre Santé", "Milo & Olive"], superlative: "Supper Staple — Five events of strong mat work and patio dinners.", wKey: "sculpt", dKey: "med" },
+      "Alice": { events: 5, workouts: ["Spin", "Pvolve", "Aqua Aerobics", "Barre", "Aerial Fitness"], suppers: ["Heavy Handed", "The Waterfront Venice", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "Waitlist Warrior — Persistent, patient, and always ready to jump in.", wKey: "aerial", dKey: "mex" },
+      "Kristin": { events: 5, workouts: ["Pilates", "Yoga", "Pvolve", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Piccolo", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "Highlight Hunter — Brought great energy to every drop-in.", wKey: "aerial", dKey: "asian" },
+      "Jennifer": { events: 4, workouts: ["Boxing", "Spin", "Barre", "BÜNDA"], suppers: ["Le Great Outdoor", "Heavy Handed", "A Votre Santé", "Milo & Olive"], superlative: "Comeback Queen — Four solid appearances across the season.", wKey: "cardio", dKey: "med" },
+      "Katie D.": { events: 4, workouts: ["Pilates", "Yoga", "Pvolve", "Aerial Fitness"], suppers: ["Cosetta", "Piccolo", "Pine & Crane", "Don Antonio's"], superlative: "High-Impact Guest — Made every RSVP count.", wKey: "aerial", dKey: "mex" },
+      "Lorraine": { events: 4, workouts: ["Spin", "Aqua Aerobics", "Barre", "BÜNDA"], suppers: ["Heavy Handed", "The Waterfront Venice", "A Votre Santé", "Milo & Olive"], superlative: "Patio Favorite — Great vibes at both studio and table.", wKey: "sculpt", dKey: "med" },
+      "Alessia": { events: 3, workouts: ["Pilates", "Yoga", "Barre"], suppers: ["Cosetta", "Piccolo", "A Votre Santé"], superlative: "Cameo Queen — Clean, classic appearances.", wKey: "mindful", dKey: "italian" },
+      "Katie M.": { events: 3, workouts: ["Boxing", "Pvolve", "BÜNDA"], suppers: ["Le Great Outdoor", "Milo & Olive", "Don Antonio's"], superlative: "Cameo Queen — High-energy check-ins.", wKey: "cardio", dKey: "mex" },
+      "Allie": { events: 2, workouts: ["Spin", "Aerial Fitness"], suppers: ["Heavy Handed", "Don Antonio's"], superlative: "Cameo Queen — Short & sweet 2026 run.", wKey: "aerial", dKey: "mex" },
+      "Heather": { events: 2, workouts: ["Barre", "BÜNDA"], suppers: ["A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Here for the Supper — Joined Oct & Nov, missed the Dec signup, but came to dinner anyways!", wKey: "sculpt", dKey: "mex" },
+      "Ann": { events: 2, workouts: ["Pilates", "Yoga"], suppers: ["Cosetta", "Piccolo"], superlative: "Waitlist Warrior — Kept refreshing for a spot all year.", wKey: "mindful", dKey: "italian" },
+      "Patricia": { events: 2, workouts: ["Pvolve", "Aqua Aerobics"], suppers: ["The Waterfront Venice", "Pine & Crane"], superlative: "Cameo Queen — Memorable warm-weather appearances.", wKey: "mindful", dKey: "asian" },
+      "Karen": { events: 2, workouts: ["Boxing", "Barre"], suppers: ["Le Great Outdoor", "A Votre Santé"], superlative: "Cameo Queen — Sharp drop-ins.", wKey: "sculpt", dKey: "med" },
+      "Ashley": { events: 2, workouts: ["Spin", "BÜNDA"], suppers: ["Heavy Handed", "Milo & Olive"], superlative: "Cameo Queen — Great momentum when in town.", wKey: "cardio", dKey: "italian" },
+      "Shannon": { events: 1, workouts: ["Pilates"], suppers: ["Cosetta"], superlative: "Opening Day Cameo — Kicked off the spring season.", wKey: "sculpt", dKey: "italian" },
+      "Araceli": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Summer Cameo — Brought calm energy to the table.", wKey: "mindful", dKey: "italian" },
+      "Marianna": { events: 1, workouts: ["Aqua Aerobics"], suppers: ["Pine & Crane"], superlative: "Waitlist Warrior — Stood by for every last-minute opening.", wKey: "mindful", dKey: "asian" },
+      "Rachael": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Cameo Queen — Unforgettable summer drop-in.", wKey: "mindful", dKey: "italian" },
+      "Danica": { events: 1, workouts: ["Aerial Fitness"], suppers: ["Don Antonio's"], superlative: "Finale Flyer — Closed out 2026 flying high.", wKey: "aerial", dKey: "mex" }
+    };
+
+    const memberNames = Object.keys(MEMBERS);
+    const selectEl = document.getElementById("memberSelect");
+    const gateScreen = document.getElementById("gateScreen");
+    const viewerScreen = document.getElementById("viewerScreen");
+    const progressRow = document.getElementById("progressRow");
+    const storyStage = document.getElementById("storyStage");
+    const slideCounter = document.getElementById("slideCounter");
+    const statusNote = document.getElementById("statusNote");
+    const exportStageWrapper = document.getElementById("exportStageWrapper");
+
+    let currentMember = memberNames[0];
+    let currentSlide = 1;
+
+    memberNames.forEach((name) => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      selectEl.appendChild(opt);
+    });
+
+    function buildSlide7HTML(name) {
+      const m = MEMBERS[name];
+      const wp = WORKOUT_PREDICTIONS[m.wKey];
+      const dp = DINNER_PREDICTIONS[m.dKey];
+      return `
+        <div class="slide7-canvas">
+          <div class="s7-header">
+            <h2 class="s7-title">YOUR 2026 RECAP &amp; 2027</h2>
+            <div class="s7-name-pill">${name} · ${m.events}/9 Events</div>
+          </div>
+          <div class="s7-stitch">
+            <div class="s7-card att">
+              <span class="s7-tag">2026 Attendance</span>
+              <div class="s7-headline">Workouts &amp; Suppers</div>
+              <div class="s7-body"><strong>Sweat:</strong> ${m.workouts.join(", ")}<br/><strong>Supper:</strong> ${m.suppers.join(", ")}</div>
+            </div>
+            <div class="s7-card sup">
+              <span class="s7-tag">Personal Superlative</span>
+              <div class="s7-headline">${m.superlative.split("—")[0].trim()}</div>
+              <div class="s7-body">${m.superlative.includes("—") ? m.superlative.split("—").slice(1).join("—").trim() : m.superlative}</div>
+            </div>
+            <div class="s7-card wrk">
+              <span class="s7-tag">2027 Workout Prediction</span>
+              <div class="s7-headline">${wp.title}</div>
+              <div class="s7-body">${wp.reason}</div>
+            </div>
+            <div class="s7-card din">
+              <span class="s7-tag">2027 Dinner Prediction</span>
+              <div class="s7-headline">${dp.title}</div>
+              <div class="s7-body">${dp.reason}</div>
+            </div>
+          </div>
+          <div class="s7-footer-nav">
+            <div class="s7-nav-pill">← PREV</div>
+            <div class="s7-nav-pill">DONE 🎉</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      progressRow.innerHTML = "";
+      for (let i = 1; i <= 7; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "progress-seg" + (i < currentSlide ? " done" : "") + (i === currentSlide ? " active" : "");
+        btn.setAttribute("aria-label", `Go to Slide ${i}`);
+        btn.addEventListener("click", () => {
+          currentSlide = i;
+          renderSlide();
+        });
+        progressRow.appendChild(btn);
+      }
+    }
+
+    function renderSlide() {
+      slideCounter.textContent = `Slide ${currentSlide} of 7`;
+      renderProgress();
+
+      if (currentSlide <= 6) {
+        const path = getSlidePath(currentSlide);
+        storyStage.innerHTML = `<img class="slide-photo" src="${path}" alt="Slide ${currentSlide}" />`;
+      } else {
+        storyStage.innerHTML = buildSlide7HTML(currentMember);
+      }
+
+      document.getElementById("prevBtn").disabled = currentSlide === 1;
+      document.getElementById("nextBtn").textContent = currentSlide === 7 ? "REPLAY ↻" : "NEXT →";
+    }
+
+    async function renderSlide7Blob() {
+      exportStageWrapper.innerHTML = buildSlide7HTML(currentMember);
+      const target = exportStageWrapper.firstElementChild;
+      const canvas = await html2canvas(target, {
+        width: 1080,
+        height: 1920,
+        scale: 1,
+        useCORS: true,
+        backgroundColor: "#FBF6EE"
+      });
+      return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      currentMember = selectEl.value;
+      currentSlide = 1;
+      gateScreen.style.display = "none";
+      viewerScreen.classList.add("active");
+      statusNote.textContent = "";
+      renderSlide();
+    });
+
+    document.getElementById("switchNameBtn").addEventListener("click", () => {
+      viewerScreen.classList.remove("active");
+      gateScreen.style.display = "block";
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentSlide > 1) {
+        currentSlide -= 1;
+        renderSlide();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentSlide = currentSlide < 7 ? currentSlide + 1 : 1;
+      renderSlide();
+    });
+
+    document.getElementById("saveCurrentBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      statusNote.textContent = `Preparing Slide ${currentSlide}...`;
+      try {
+        if (currentSlide <= 6) {
+          const res = await fetch(getSlidePath(currentSlide));
+          const blob = await res.blob();
+          triggerDownload(blob, `Slide ${currentSlide}.jpeg`);
+        } else {
+          const blob = await renderSlide7Blob();
+          triggerDownload(blob, `Slide 7 - ${currentMember}.png`);
+        }
+        statusNote.textContent = `Saved Slide ${currentSlide}!`;
+      } catch (err) {
+        statusNote.textContent = "Could not download this slide—check that Slide #.jpeg files are uploaded.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("downloadZipBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      statusNote.textContent = "Bundling Slides 1–7 into a .zip...";
+      try {
+        const zip = new JSZip();
+        for (let i = 1; i <= 6; i++) {
+          const res = await fetch(getSlidePath(i));
+          if (!res.ok) throw new Error(`Missing Slide ${i}.jpeg`);
+          const blob = await res.blob();
+          zip.file(`Slide ${i}.jpeg`, blob);
+        }
+        const s7Blob = await renderSlide7Blob();
+        zip.file(`Slide 7 - ${currentMember}.png`, s7Blob);
+
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        triggerDownload(zipBlob, `Sweat-and-Supper-2026-${currentMember}.zip`);
+        statusNote.textContent = "Downloaded all 7 slides!";
+      } catch (err) {
+        statusNote.textContent = `ZIP error: ${err.message}. Verify Slide 1.jpeg–Slide 6.jpeg are in the repo root.`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
