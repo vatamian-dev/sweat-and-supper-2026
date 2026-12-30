@@ -229,94 +229,138 @@
       display: block;
     }
 
-    /* Dynamic Slide 7 */
+    /* Playful Scrapbook Slide 7 */
     .slide7-canvas {
+      position: relative;
       width: 100%;
       height: 100%;
-      padding: 28px 20px 22px;
+      padding: 18px 14px 16px;
       background-color: var(--cream);
-      background-image: radial-gradient(rgba(31, 23, 42, 0.14) 1.2px, transparent 1.2px);
-      background-size: 18px 18px;
+      background-image: radial-gradient(rgba(31, 23, 42, 0.16) 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
     }
 
-    .s7-header { text-align: center; }
+    .s7-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .s7-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(31, 23, 42, 0.18);
+    }
+
+    .s7-bar.active {
+      background: var(--coral);
+    }
+
+    .s7-header {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .s7-doodle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      padding: 0 8px;
+      margin-bottom: 2px;
+      opacity: 0.92;
+    }
 
     .s7-title {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.04;
       letter-spacing: -0.02em;
+      text-transform: uppercase;
     }
 
     .s7-name-pill {
       display: inline-block;
-      margin-top: 8px;
-      padding: 5px 14px;
+      margin-top: 6px;
+      padding: 4px 14px;
       background: #fff;
       border: 2px solid var(--ink);
       border-radius: 999px;
-      font-size: 13px;
+      box-shadow: 0 3px 0 var(--ink);
+      font-size: 12px;
       font-weight: 800;
     }
 
     .s7-stitch {
+      position: relative;
       flex: 1;
-      margin: 12px 0;
-      padding: 12px;
+      margin: 10px 0 6px;
+      padding: 12px 10px;
       background: var(--card-cream);
       border-radius: 22px;
-      border: 2px solid rgba(31, 23, 42, 0.14);
+      border: 2px solid var(--ink);
+      box-shadow: 0 6px 0 var(--ink);
       outline: 2px dashed var(--stitch);
-      outline-offset: -8px;
+      outline-offset: -7px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .s7-tape {
+      position: absolute;
+      width: 66px;
+      height: 18px;
+      border: 1.5px solid rgba(31, 23, 42, 0.28);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .s7-tape.t-tl { background: #FF9B94; top: -7px; left: 14px; transform: rotate(-12deg); }
+    .s7-tape.t-tr { background: #C8B8FF; top: -7px; right: 14px; transform: rotate(13deg); }
+    .s7-tape.t-bl { background: #FFE680; bottom: -7px; left: 18px; transform: rotate(10deg); }
+    .s7-tape.t-br { background: #A7F3D0; bottom: -7px; right: 18px; transform: rotate(-10deg); }
+
+    .s7-card {
+      flex: 1;
+      border-radius: 15px;
+      padding: 9px 11px;
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
       justify-content: center;
     }
 
-    .s7-card {
-      border-radius: 14px;
-      padding: 10px 12px;
-      border: 1.5px solid rgba(31, 23, 42, 0.22);
-    }
-
-    .s7-card.att { background: var(--yellow-bg); }
-    .s7-card.sup { background: var(--peach-bg); }
-    .s7-card.wrk { background: var(--lavender-bg); }
-    .s7-card.din { background: var(--mint-bg); }
+    .s7-card.att { background: var(--yellow-bg); transform: rotate(-0.6deg); }
+    .s7-card.sup { background: var(--peach-bg); transform: rotate(0.6deg); }
+    .s7-card.wrk { background: var(--lavender-bg); transform: rotate(-0.5deg); }
+    .s7-card.din { background: var(--mint-bg); transform: rotate(0.5deg); }
 
     .s7-tag {
       display: inline-block;
-      font-size: 9px;
+      align-self: flex-start;
+      font-size: 8.5px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 2px 7px;
-      border-radius: 6px;
+      border-radius: 999px;
       background: var(--ink);
       color: #fff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .s7-headline { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
-    .s7-body { font-size: 10.5px; line-height: 1.35; color: #2B2338; }
-
-    .s7-footer-nav { display: flex; justify-content: space-between; gap: 10px; }
-
-    .s7-nav-pill {
-      flex: 1;
-      text-align: center;
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
+    .s7-headline { font-size: 12.5px; font-weight: 800; margin-bottom: 2px; line-height: 1.15; }
+    .s7-body { font-size: 9.8px; line-height: 1.3; color: #2B2338; }
 
     .nav-controls,
     .export-controls {
@@ -357,15 +401,18 @@
       pointer-events: none;
     }
 
-    #exportStageWrapper .slide7-canvas { padding: 96px 68px 78px; background-size: 42px 42px; }
-    #exportStageWrapper .s7-title { font-size: 62px; }
-    #exportStageWrapper .s7-name-pill { font-size: 32px; padding: 12px 34px; margin-top: 18px; }
-    #exportStageWrapper .s7-stitch { margin: 34px 0; padding: 34px; border-radius: 52px; gap: 24px; outline-width: 5px; outline-offset: -20px; }
-    #exportStageWrapper .s7-card { border-radius: 34px; padding: 28px 34px; border-width: 3px; }
-    #exportStageWrapper .s7-tag { font-size: 22px; padding: 6px 16px; border-radius: 14px; margin-bottom: 10px; }
-    #exportStageWrapper .s7-headline { font-size: 34px; margin-bottom: 8px; }
-    #exportStageWrapper .s7-body { font-size: 26px; line-height: 1.38; }
-    #exportStageWrapper .s7-nav-pill { font-size: 28px; padding: 20px 28px; }
+    #exportStageWrapper .slide7-canvas { padding: 48px 38px 42px; background-size: 38px 38px; }
+    #exportStageWrapper .s7-bars { gap: 10px; margin-bottom: 18px; }
+    #exportStageWrapper .s7-bar { height: 12px; }
+    #exportStageWrapper .s7-doodle-row { font-size: 40px; padding: 0 18px; margin-bottom: 6px; }
+    #exportStageWrapper .s7-title { font-size: 56px; }
+    #exportStageWrapper .s7-name-pill { font-size: 30px; padding: 10px 30px; margin-top: 14px; border-width: 4px; box-shadow: 0 6px 0 var(--ink); }
+    #exportStageWrapper .s7-stitch { margin: 24px 0 10px; padding: 28px 24px; border-radius: 48px; border-width: 4px; box-shadow: 0 12px 0 var(--ink); outline-width: 4px; outline-offset: -16px; gap: 18px; }
+    #exportStageWrapper .s7-tape { width: 150px; height: 42px; top: -16px; }
+    #exportStageWrapper .s7-card { border-radius: 32px; padding: 22px 26px; border-width: 4px; box-shadow: 0 7px 0 var(--ink); }
+    #exportStageWrapper .s7-tag { font-size: 20px; padding: 5px 15px; margin-bottom: 8px; }
+    #exportStageWrapper .s7-headline { font-size: 32px; margin-bottom: 6px; }
+    #exportStageWrapper .s7-body { font-size: 24px; line-height: 1.32; }
   </style>
 </head>
 <body>
@@ -377,7 +424,7 @@
       <div class="tape yellow"></div>
       <div class="badge">Sweat &amp; Supper · 2026</div>
       <h1>Year in Review</h1>
-      <p class="gate-sub">Pick your name to unlock Slides 1–6 plus your personalized Slide 7 recap &amp; 2027 predictions.</p>
+      <p class="gate-sub">Pick your name to unlock Slides 1–6 plus your personalized Slide 7 recap &amp; 2027 picks.</p>
       <label for="memberSelect">Select your name</label>
       <select id="memberSelect"></select>
       <button id="revealBtn" class="btn-primary" type="button">Reveal My Recap →</button>
@@ -420,50 +467,134 @@
     };
     const getSlidePath = (num) => assetPath(getSlideFile(num));
 
-    const WORKOUT_PREDICTIONS = {
-      aerial: { title: "Indoor Bouldering", reason: "Aerial Fitness sparked big heights—time to test your grip on the wall." },
-      sculpt: { title: "Heated Sculpt", reason: "Pilates, Barre, and BÜNDA energy points straight to a warm mat flow." },
-      cardio: { title: "Dance Cardio", reason: "Spin, Boxing, and karaoke stamina set you up for high-beat choreography." },
-      mindful: { title: "Sunset Reformer & Stretch", reason: "Yoga and Pvolve balance means strong core control in 2027." }
-    };
-
-    const DINNER_PREDICTIONS = {
-      asian: { title: "Korean BBQ", reason: "After Pine & Crane noodles, communal tabletop grilling is calling." },
-      med: { title: "Mediterranean", reason: "Fresh mezze and coastal plates pair right with A Votre Santé." },
-      mex: { title: "Thai Street Food", reason: "Bold, bright flavors fit right alongside Don Antonio's nights." },
-      italian: { title: "Handmade Pasta Night", reason: "Cosetta and Milo & Olive prove you never miss a good carb table." }
-    };
-
     const MEMBERS = {
-      "Vanessa": { events: 9, workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Pvolve", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Piccolo", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Host & Karaoke Icon — Organized all 9 events and owned the mic after-hours.", wKey: "aerial", dKey: "asian" },
-      "Melissa": { events: 9, workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Pvolve", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Piccolo", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "The 100% Club & Triple Threat — 9/9 events, 3/3 after-hours, and led class.", wKey: "sculpt", dKey: "italian" },
-      "Kristi": { events: 7, workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Heavy Handed", "Piccolo", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Karaoke Icon — Core regular who kept the after-hours energy alive.", wKey: "cardio", dKey: "asian" },
-      "Courtney": { events: 7, workouts: ["Pilates", "Boxing", "Yoga", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "The Waterfront Venice", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "The Triple Threat (Teacher) — Hosted & led Yoga and showed up all year.", wKey: "mindful", dKey: "med" },
-      "Alyssa": { events: 7, workouts: ["Pilates", "Boxing", "Spin", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "The Triple Threat (Teacher) — Led Pilates and anchored the crew.", wKey: "sculpt", dKey: "italian" },
-      "Jing": { events: 6, workouts: ["Pilates", "Spin", "Yoga", "Aqua Aerobics", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Heavy Handed", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Karaoke Icon — Brought big vocals and steady attendance.", wKey: "cardio", dKey: "asian" },
-      "Katie W.": { events: 6, workouts: ["Pilates", "Yoga", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "The Triple Threat (Teacher) & Karaoke Icon — Hosted Aqua Aerobics.", wKey: "mindful", dKey: "asian" },
-      "Rong": { events: 6, workouts: ["Boxing", "Spin", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"], suppers: ["Le Great Outdoor", "Heavy Handed", "The Waterfront Venice", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "Steady Crew — Six events strong across sweats and suppers.", wKey: "aerial", dKey: "asian" },
-      "Bianca": { events: 6, workouts: ["Pilates", "Boxing", "Yoga", "Pvolve", "Barre", "BÜNDA"], suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Table Regular — Reliable presence from spring through fall.", wKey: "sculpt", dKey: "med" },
-      "Sarah": { events: 6, workouts: ["Spin", "Yoga", "Pvolve", "Aqua Aerobics", "BÜNDA", "Aerial Fitness"], suppers: ["Heavy Handed", "Piccolo", "The Waterfront Venice", "A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "All-Weather Supporter — Showed up through workouts and dinners alike.", wKey: "cardio", dKey: "med" },
-      "Michelle": { events: 5, workouts: ["Pilates", "Boxing", "Yoga", "Barre", "BÜNDA"], suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "A Votre Santé", "Milo & Olive"], superlative: "Supper Staple — Five events of strong mat work and patio dinners.", wKey: "sculpt", dKey: "med" },
-      "Alice": { events: 5, workouts: ["Spin", "Pvolve", "Aqua Aerobics", "Barre", "Aerial Fitness"], suppers: ["Heavy Handed", "The Waterfront Venice", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "Waitlist Warrior — Persistent, patient, and always ready to jump in.", wKey: "aerial", dKey: "mex" },
-      "Kristin": { events: 5, workouts: ["Pilates", "Yoga", "Pvolve", "BÜNDA", "Aerial Fitness"], suppers: ["Cosetta", "Piccolo", "Pine & Crane", "Milo & Olive", "Don Antonio's"], superlative: "Highlight Hunter — Brought great energy to every drop-in.", wKey: "aerial", dKey: "asian" },
-      "Jennifer": { events: 4, workouts: ["Boxing", "Spin", "Barre", "BÜNDA"], suppers: ["Le Great Outdoor", "Heavy Handed", "A Votre Santé", "Milo & Olive"], superlative: "Comeback Queen — Four solid appearances across the season.", wKey: "cardio", dKey: "med" },
-      "Katie D.": { events: 4, workouts: ["Pilates", "Yoga", "Pvolve", "Aerial Fitness"], suppers: ["Cosetta", "Piccolo", "Pine & Crane", "Don Antonio's"], superlative: "High-Impact Guest — Made every RSVP count.", wKey: "aerial", dKey: "mex" },
-      "Lorraine": { events: 4, workouts: ["Spin", "Aqua Aerobics", "Barre", "BÜNDA"], suppers: ["Heavy Handed", "The Waterfront Venice", "A Votre Santé", "Milo & Olive"], superlative: "Patio Favorite — Great vibes at both studio and table.", wKey: "sculpt", dKey: "med" },
-      "Alessia": { events: 3, workouts: ["Pilates", "Yoga", "Barre"], suppers: ["Cosetta", "Piccolo", "A Votre Santé"], superlative: "Cameo Queen — Clean, classic appearances.", wKey: "mindful", dKey: "italian" },
-      "Katie M.": { events: 3, workouts: ["Boxing", "Pvolve", "BÜNDA"], suppers: ["Le Great Outdoor", "Milo & Olive", "Don Antonio's"], superlative: "Cameo Queen — High-energy check-ins.", wKey: "cardio", dKey: "mex" },
-      "Allie": { events: 2, workouts: ["Spin", "Aerial Fitness"], suppers: ["Heavy Handed", "Don Antonio's"], superlative: "Cameo Queen — Short & sweet 2026 run.", wKey: "aerial", dKey: "mex" },
-      "Heather": { events: 2, workouts: ["Barre", "BÜNDA"], suppers: ["A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Here for the Supper — Joined Oct & Nov, missed the Dec signup, but came to dinner anyways!", wKey: "sculpt", dKey: "mex" },
-      "Ann": { events: 2, workouts: ["Pilates", "Yoga"], suppers: ["Cosetta", "Piccolo"], superlative: "Waitlist Warrior — Kept refreshing for a spot all year.", wKey: "mindful", dKey: "italian" },
-      "Patricia": { events: 2, workouts: ["Pvolve", "Aqua Aerobics"], suppers: ["The Waterfront Venice", "Pine & Crane"], superlative: "Cameo Queen — Memorable warm-weather appearances.", wKey: "mindful", dKey: "asian" },
-      "Karen": { events: 2, workouts: ["Boxing", "Barre"], suppers: ["Le Great Outdoor", "A Votre Santé"], superlative: "Cameo Queen — Sharp drop-ins.", wKey: "sculpt", dKey: "med" },
-      "Ashley": { events: 2, workouts: ["Spin", "BÜNDA"], suppers: ["Heavy Handed", "Milo & Olive"], superlative: "Cameo Queen — Great momentum when in town.", wKey: "cardio", dKey: "italian" },
-      "Shannon": { events: 1, workouts: ["Pilates"], suppers: ["Cosetta"], superlative: "Opening Day Cameo — Kicked off the spring season.", wKey: "sculpt", dKey: "italian" },
-      "Araceli": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Summer Cameo — Brought calm energy to the table.", wKey: "mindful", dKey: "italian" },
-      "Marianna": { events: 1, workouts: ["Aqua Aerobics"], suppers: ["Pine & Crane"], superlative: "Waitlist Warrior — Stood by for every last-minute opening.", wKey: "mindful", dKey: "asian" },
-      "Rachael": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Cameo Queen — Unforgettable summer drop-in.", wKey: "mindful", dKey: "italian" },
-      "Danica": { events: 1, workouts: ["Aerial Fitness"], suppers: ["Don Antonio's"], superlative: "Finale Flyer — Closed out 2026 flying high.", wKey: "aerial", dKey: "mex" }
+      "Vanessa": {
+        events: 9,
+        workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Pvolve", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Piccolo", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "Host & Karaoke Icon — Organized all 9 events and owned the mic after-hours.",
+        workout2027: { title: "Lagree Megaformer", reason: "After conquering Aerial Fitness and BÜNDA, slow-burn tension is your next flex." },
+        meal2027: { title: "Steamed Dumpling & Chili Crisp Bowl", reason: "A nod to your Pine & Crane staples with extra broth warmth after class." }
+      },
+      "Melissa": {
+        events: 9,
+        workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Pvolve", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Piccolo", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "The 100% Club & Triple Threat — 9/9 events, 3/3 after-hours, and led class.",
+        workout2027: { title: "Reformer Jumpboard Cardio", reason: "Pairs your 9-for-9 endurance with low-impact bounce." },
+        meal2027: { title: "Crispy Rice & Herb Salad", reason: "Bright crunch to refuel after back-to-back studio and karaoke nights." }
+      },
+      "Kristi": {
+        events: 7,
+        workouts: ["Pilates", "Boxing", "Spin", "Yoga", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Heavy Handed", "Piccolo", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "Karaoke Icon — Core regular who kept the after-hours energy alive.",
+        workout2027: { title: "Heavy Bag Intervals", reason: "Builds on Churchill Boxing combos with short, punchy finishers." },
+        meal2027: { title: "Sichuan Dan Dan Noodles", reason: "Savory heat that matches your post-sweat dinner streak." }
+      },
+      "Courtney": {
+        events: 7,
+        workouts: ["Pilates", "Boxing", "Yoga", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "The Waterfront Venice", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "The Triple Threat (Teacher) — Hosted & led Yoga and showed up all year.",
+        workout2027: { title: "Handstand & Mobility Lab", reason: "Natural progression from hosting Yoga and flying in Aerial Fitness." },
+        meal2027: { title: "Grilled Halloumi & Citrus Grain Bowl", reason: "Easy, sunny patio refueling after an early flow." }
+      },
+      "Alyssa": {
+        events: 7,
+        workouts: ["Pilates", "Boxing", "Spin", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Le Great Outdoor", "Heavy Handed", "Pine & Crane", "Milo & Olive", "Don Antonio's"],
+        superlative: "The Triple Threat (Teacher) — Led Pilates and anchored the crew.",
+        workout2027: { title: "Core & Glute Circuit", reason: "Stacks Sunset Core precision onto BÜNDA lower-body volume." },
+        meal2027: { title: "Truffle Mushroom Rigatoni", reason: "Comforting pasta payoff worthy of your Cosetta visits." }
+      },
+      "Jing": {
+        events: 6,
+        workouts: ["Pilates", "Spin", "Yoga", "Aqua Aerobics", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Heavy Handed", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "Karaoke Icon — Brought big vocals and steady attendance.",
+        workout2027: { title: "Rhythm Cycling", reason: "Keeps your Aviator Nation RIDE cadence sharp with upper-body tracks." },
+        meal2027: { title: " scallion Pancake & Sesame Tofu Plate", reason: "Crispy, shareable comfort food before encore songs." }
+      },
+      "Katie W.": {
+        events: 6,
+        workouts: ["Pilates", "Yoga", "Aqua Aerobics", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "The Waterfront Venice", "Pine & Crane", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "The Triple Threat (Teacher) & Karaoke Icon — Hosted Aqua Aerobics.",
+        workout2027: { title: "Poolside HIIT & Float", reason: "Another splashy win after your September Aqua Aerobics hit." },
+        meal2027: { title: "Ginger Chicken Congee", reason: "Soothing warmth after a full day in the water." }
+      },
+      "Rong": {
+        events: 6,
+        workouts: ["Boxing", "Spin", "Pvolve", "Barre", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Le Great Outdoor", "Heavy Handed", "The Waterfront Venice", "Pine & Crane", "Milo & Olive", "Don Antonio's"],
+        superlative: "Steady Crew — Six events strong across sweats and suppers.",
+        workout2027: { title: "TRX & Suspension Flow", reason: "Translates Aerial Fitness control straight to functional straps." },
+        meal2027: { title: "Charred Scallion Wonton Soup", reason: "Light, brothy recovery after high-output sessions." }
+      },
+      "Bianca": {
+        events: 6,
+        workouts: ["Pilates", "Boxing", "Yoga", "Pvolve", "Barre", "BÜNDA"],
+        suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "Table Regular — Reliable presence from spring through fall.",
+        workout2027: { title: "Sculpted Mat & Band Burn", reason: "Ties together your Barre and Pvolve attendance." },
+        meal2027: { title: "Burrata-Free Heirloom Caprese & Focaccia", reason: "Crisp coastal flavors tailored to your patio table." }
+      },
+      "Sarah": {
+        events: 6,
+        workouts: ["Spin", "Yoga", "Pvolve", "Aqua Aerobics", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Heavy Handed", "Piccolo", "The Waterfront Venice", "A Votre Santé", "Milo & Olive", "Don Antonio's"],
+        superlative: "All-Weather Supporter — Showed up through workouts and dinners alike.",
+        workout2027: { title: "Endurance Climb Ride", reason: "Builds on your Spin and Aerial stamina for steady hills." },
+        meal2027: { title: "Lemon Herb Salmon & Farro", reason: "Balanced protein and grains after a big weekend sweat." }
+      },
+      "Michelle": {
+        events: 5,
+        workouts: ["Pilates", "Boxing", "Yoga", "Barre", "BÜNDA"],
+        suppers: ["Cosetta", "Le Great Outdoor", "Piccolo", "A Votre Santé", "Milo & Olive"],
+        superlative: "Supper Staple — Five events of strong mat work and patio dinners.",
+        workout2027: { title: "Barre Fusion", reason: "Keeps the small-pulse control you brought to The Bar Method." },
+        meal2027: { title: "Roasted Artichoke & Olive Tartine", reason: "Effortless dinner-table staple after evening classes." }
+      },
+      "Alice": {
+        events: 5,
+        workouts: ["Spin", "Pvolve", "Aqua Aerobics", "Barre", "Aerial Fitness"],
+        suppers: ["Heavy Handed", "The Waterfront Venice", "Pine & Crane", "Milo & Olive", "Don Antonio's"],
+        superlative: "Waitlist Warrior — Persistent, patient, and always ready to jump in.",
+        workout2027: { title: "Silks Conditioning", reason: "Rewards every last-minute grab with serious upper-body power." },
+        meal2027: { title: "Crispy Pork Belly & Bok Choy Rice", reason: "Victory meal after clearing the waitlist one more time." }
+      },
+      "Kristin": {
+        events: 5,
+        workouts: ["Pilates", "Yoga", "Pvolve", "BÜNDA", "Aerial Fitness"],
+        suppers: ["Cosetta", "Piccolo", "Pine & Crane", "Milo & Olive", "Don Antonio's"],
+        superlative: "Highlight Hunter — Brought great energy to every drop-in.",
+        workout2027: { title: "Athletic Reformer Flow", reason: "Blends your Yoga balance with BÜNDA-level intensity." },
+        meal2027: { title: "Mapo Tofu & Jasmine Rice", reason: "Bold, memorable post-workout fuel." }
+      },
+      "Jennifer": {
+        events: 4,
+        workouts: ["Boxing", "Spin", "Barre", "BÜNDA"],
+        suppers: ["Le Great Outdoor", "Heavy Handed", "A Votre Santé", "Milo & Olive"],
+        superlative: "Comeback Queen — Four solid appearances across the season.",
+        workout2027: { title: "Kickboxing Conditioning", reason: "Channels your Boxing and Spin bursts into fast footwork." },
+        meal2027: { title: "Avocado Herb Bowl & Sourdough", reason: "Quick, clean reset after a comeback class." }
+      },
+      "Katie D.": { events: 4, workouts: ["Pilates", "Yoga", "Pvolve", "Aerial Fitness"], suppers: ["Cosetta", "Piccolo", "Pine & Crane", "Don Antonio's"], superlative: "High-Impact Guest — Made every RSVP count.", workout2027: { title: "Suspended Core & Stretch", reason: "Matches your Aerial Fitness and Yoga mix." }, meal2027: { title: "Charred Corn & Lime Taco Plate", reason: "Bright, zesty payoff after studio work." } },
+      "Lorraine": { events: 4, workouts: ["Spin", "Aqua Aerobics", "Barre", "BÜNDA"], suppers: ["Heavy Handed", "The Waterfront Venice", "A Votre Santé", "Milo & Olive"], superlative: "Patio Favorite — Great vibes at both studio and table.", workout2027: { title: "Tempo Ride & Core", reason: "Keeps your Spin and Barre rhythm rolling." }, meal2027: { title: "White Bean & Kale Soup", reason: "Cozy table classic after an active night." } },
+      "Alessia": { events: 3, workouts: ["Pilates", "Yoga", "Barre"], suppers: ["Cosetta", "Piccolo", "A Votre Santé"], superlative: "Cameo Queen — Clean, classic appearances.", workout2027: { title: "Classical Mat Pilates", reason: "Pure form focus inspired by your 2026 staples." }, meal2027: { title: "Cacio e Pepe (Lightened)", reason: "Timeless Italian finish to a low-impact session." } },
+      "Katie M.": { events: 3, workouts: ["Boxing", "Pvolve", "BÜNDA"], suppers: ["Le Great Outdoor", "Milo & Olive", "Don Antonio's"], superlative: "Cameo Queen — High-energy check-ins.", workout2027: { title: "Glute & Jab Circuit", reason: "Pairs BÜNDA power with Boxing snap." }, meal2027: { title: "Smash Burger Lettuce Wraps", reason: "Fast, savory recovery after high-output rounds." } },
+      "Allie": { events: 2, workouts: ["Spin", "Aerial Fitness"], suppers: ["Heavy Handed", "Don Antonio's"], superlative: "Cameo Queen — Short & sweet 2026 run.", workout2027: { title: "Lyra Hoop Basics", reason: "Builds on your Aerial Fitness debut." }, meal2027: { title: "Street Tacos & Salsa Verde", reason: "Punchy post-workout bite." } },
+      "Heather": { events: 2, workouts: ["Barre", "BÜNDA"], suppers: ["A Votre Santé", "Milo & Olive", "Don Antonio's"], superlative: "Here for the Supper — Joined Oct & Nov, missed the Dec signup, but came to dinner anyways!", workout2027: { title: "Mat Core & Mobility", reason: "Easy entry point to pair with your dinner streak." }, meal2027: { title: "Wood-Fired Garlic Bread & Greens", reason: "Guaranteed reason to show up even if you skip the sweat." } },
+      "Ann": { events: 2, workouts: ["Pilates", "Yoga"], suppers: ["Cosetta", "Piccolo"], superlative: "Waitlist Warrior — Kept refreshing for a spot all year.", workout2027: { title: "Restorative Yin & Breath", reason: "Grounded recovery after chasing spots." }, meal2027: { title: "Margherita Flatbread", reason: "Simple, shareable post-class reward." } },
+      "Patricia": { events: 2, workouts: ["Pvolve", "Aqua Aerobics"], suppers: ["The Waterfront Venice", "Pine & Crane"], superlative: "Cameo Queen — Memorable warm-weather appearances.", workout2027: { title: "Hydro Resistance Flow", reason: "Echoes your Aqua Aerobics and Pvolve sessions." }, meal2027: { title: "Cold Sesame Noodle Salad", reason: "Refreshing plate after warm-weather movement." } },
+      "Karen": { events: 2, workouts: ["Boxing", "Barre"], suppers: ["Le Great Outdoor", "A Votre Santé"], superlative: "Cameo Queen — Sharp drop-ins.", workout2027: { title: "Mitt Work & Posture", reason: "Combines Boxing sharpness with Barre alignment." }, meal2027: { title: "Mediterranean Mezze Plate", reason: "Crisp, shareable recovery bites." } },
+      "Ashley": { events: 2, workouts: ["Spin", "BÜNDA"], suppers: ["Heavy Handed", "Milo & Olive"], superlative: "Cameo Queen — Great momentum when in town.", workout2027: { title: "Sprint Intervals", reason: "Matches your Spin and BÜNDA pace." }, meal2027: { title: "Pesto Zucchini & Chickpea Bowl", reason: "Fresh, filling post-ride dinner." } },
+      "Shannon": { events: 1, workouts: ["Pilates"], suppers: ["Cosetta"], superlative: "Opening Day Cameo — Kicked off the spring season.", workout2027: { title: "Spring Reformer Tune-Up", reason: "A fresh nod to opening day." }, meal2027: { title: "Lemon Ricotta-Free Pasta", reason: "Bright Italian recovery plate." } },
+      "Araceli": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Summer Cameo — Brought calm energy to the table.", workout2027: { title: "Sunrise Vinyasa", reason: "Carries your calm Yoga energy into 2027." }, meal2027: { title: "Basil Tomato Bruschetta", reason: "Light, sunny table bite." } },
+      "Marianna": { events: 1, workouts: ["Aqua Aerobics"], suppers: ["Pine & Crane"], superlative: "Waitlist Warrior — Stood by for every last-minute opening.", workout2027: { title: "Lap & Kickboard Session", reason: "Builds on your Aqua Aerobics cameo." }, meal2027: { title: " scallion Oil Rice Bowl", reason: "Warm, comforting post-pool dinner." } },
+      "Rachael": { events: 1, workouts: ["Yoga"], suppers: ["Piccolo"], superlative: "Cameo Queen — Unforgettable summer drop-in.", workout2027: { title: "Sculpted Flow", reason: "Adds a touch of strength to your Yoga drop-in." }, meal2027: { title: "Roasted Pepper & Herb Pasta", reason: "Vibrant supper after class." } },
+      "Danica": { events: 1, workouts: ["Aerial Fitness"], suppers: ["Don Antonio's"], superlative: "Finale Flyer — Closed out 2026 flying high.", workout2027: { title: "Aerial Sling Intro", reason: "Keeps your finale momentum going in 2027." }, meal2027: { title: "Black Bean & Grilled Veggie Burrito", reason: "Hearty fuel after flying high." } }
     };
 
     const memberNames = Object.keys(MEMBERS);
@@ -488,15 +619,30 @@
 
     function buildSlide7HTML(name) {
       const m = MEMBERS[name];
-      const wp = WORKOUT_PREDICTIONS[m.wKey];
-      const dp = DINNER_PREDICTIONS[m.dKey];
+      const [supTitle, supBody] = m.superlative.includes("—")
+        ? [m.superlative.split("—")[0].trim(), m.superlative.split("—").slice(1).join("—").trim()]
+        : ["Superlative", m.superlative];
+
+      const barsHTML = Array.from({ length: 7 }, (_, idx) =>
+        `<div class="s7-bar${idx === 6 ? " active" : ""}"></div>`
+      ).join("");
+
       return `
         <div class="slide7-canvas">
           <div class="s7-header">
-            <h2 class="s7-title">YOUR 2026 RECAP &amp; 2027</h2>
+            <div class="s7-bars">${barsHTML}</div>
+            <div class="s7-doodle-row">
+              <span>🏋️‍♀️ ✨</span>
+              <span>🥂 🎤 🍜</span>
+            </div>
+            <h2 class="s7-title">Your 2026 Recap &amp; 2027</h2>
             <div class="s7-name-pill">${name} · ${m.events}/9 Events</div>
           </div>
           <div class="s7-stitch">
+            <div class="s7-tape t-tl"></div>
+            <div class="s7-tape t-tr"></div>
+            <div class="s7-tape t-bl"></div>
+            <div class="s7-tape t-br"></div>
             <div class="s7-card att">
               <span class="s7-tag">2026 Attendance</span>
               <div class="s7-headline">Workouts &amp; Suppers</div>
@@ -504,23 +650,19 @@
             </div>
             <div class="s7-card sup">
               <span class="s7-tag">Personal Superlative</span>
-              <div class="s7-headline">${m.superlative.split("—")[0].trim()}</div>
-              <div class="s7-body">${m.superlative.includes("—") ? m.superlative.split("—").slice(1).join("—").trim() : m.superlative}</div>
+              <div class="s7-headline">${supTitle}</div>
+              <div class="s7-body">${supBody}</div>
             </div>
             <div class="s7-card wrk">
-              <span class="s7-tag">2027 Workout Prediction</span>
-              <div class="s7-headline">${wp.title}</div>
-              <div class="s7-body">${wp.reason}</div>
+              <span class="s7-tag">Your 2027 Workout</span>
+              <div class="s7-headline">${m.workout2027.title}</div>
+              <div class="s7-body">${m.workout2027.reason}</div>
             </div>
             <div class="s7-card din">
-              <span class="s7-tag">2027 Dinner Prediction</span>
-              <div class="s7-headline">${dp.title}</div>
-              <div class="s7-body">${dp.reason}</div>
+              <span class="s7-tag">Your 2027 Post-Workout Meal</span>
+              <div class="s7-headline">${m.meal2027.title}</div>
+              <div class="s7-body">${m.meal2027.reason}</div>
             </div>
-          </div>
-          <div class="s7-footer-nav">
-            <div class="s7-nav-pill">← PREV</div>
-            <div class="s7-nav-pill">DONE 🎉</div>
           </div>
         </div>
       `;
