@@ -229,7 +229,7 @@
       display: block;
     }
 
-    /* Layered Slide Stages */
+    /* Slide 2 Layered Stage */
     .photo-slide-stage {
       position: relative;
       width: 100%;
@@ -256,8 +256,6 @@
       pointer-events: none;
       background: #F5EFE6;
     }
-    .layer-middle { z-index: 3; }
-    .layer-top    { z-index: 4; }
 
     .polaroid-slot img {
       width: 100%;
@@ -267,22 +265,6 @@
       transform-origin: center center;
       display: block;
     }
-
-    /* Slide 1: 8 Polaroid photo slots tuned to match Slide 1 Middle.png */
-    .s1-tl  { left: 2.0%;  top: 2.0%;  width: 44.0%; height: 16.6%; transform: rotate(-6.8deg); }
-    .s1-tr  { left: 53.5%; top: 1.8%;  width: 44.2%; height: 16.8%; transform: rotate(6.4deg); }
-    .s1-mtl { left: 2.2%;  top: 39.2%; width: 44.5%; height: 14.8%; transform: rotate(-5.8deg); }
-    .s1-mtr { left: 52.8%; top: 40.6%; width: 44.8%; height: 14.8%; transform: rotate(5.6deg); }
-    .s1-mbl { left: 1.6%;  top: 58.6%; width: 44.4%; height: 15.2%; transform: rotate(-6.0deg); }
-    .s1-mbr { left: 51.8%; top: 59.8%; width: 46.2%; height: 16.0%; transform: rotate(5.2deg); }
-    .s1-bl  { left: 0.8%;  top: 78.8%; width: 44.2%; height: 16.4%; transform: rotate(-6.6deg); }
-    .s1-br  { left: 54.0%; top: 79.4%; width: 44.5%; height: 16.8%; transform: rotate(6.8deg); }
-
-    /* Per-photo vertical framing tweaks where needed */
-    .s1-mtl img { object-position: center 60%; }
-    .s1-mbr img { object-position: center 25%; }
-    .s1-bl  img { object-position: center 45%; }
-    .s1-br  img { object-position: center 55%; }
 
     /* Slide 2: 3x3 Monthly Polaroids (April–December) */
     .s2-apr { left: 7.4%;  top: 25.0%; width: 24.4%; height: 11.4%; transform: rotate(-1.2deg); }
@@ -481,23 +463,9 @@
 
   <script>
     const assetPath = (filename) => encodeURI(filename);
-    const getSlidePath = (num) => assetPath(`Slide ${num}.jpeg`);
-
-    const SLIDE1_LAYERS = {
-      bottom: "Slide 1 Bottom.jpeg",
-      middle: "Slide 1 Middle.png",
-      top:    "Slide 1 Top.png"
-    };
-
-    const SLIDE1_PHOTOS = {
-      tl:  "June Group - Spin - Aviator Nation RIDE.jpg",
-      tr:  "May Group - Boxing - Churchill Boxing.jpeg",
-      mtl: "July Group - Yoga with Courtney and Melissa.jpg",
-      mtr: "September Group - Aqua Aerobics with Katie W.jpg",
-      mbl: "November Afterhours - Gaslite.jpg",
-      mbr: "October Group - Barre - The Bar Method.jpg",
-      bl:  "September - Lunch - Pine and Crane.jpg",
-      br:  "December Candid.jpeg"
+    const getSlidePath = (num) => {
+      if (num === 1) return assetPath("Slide 1.png");
+      return assetPath(`Slide ${num}.jpeg`);
     };
 
     const SLIDE2_PHOTOS = {
@@ -582,24 +550,6 @@
       return `<div class="polaroid-slot ${className}"><img src="${assetPath(filename)}" alt="" crossorigin="anonymous" /></div>`;
     }
 
-    function buildSlide1HTML() {
-      return `
-        <div class="photo-slide-stage">
-          <img class="slide-layer layer-bottom" src="${assetPath(SLIDE1_LAYERS.bottom)}" alt="Slide 1 Bottom" crossorigin="anonymous" />
-          ${polaroidImg(SLIDE1_PHOTOS.tl, "s1-tl")}
-          ${polaroidImg(SLIDE1_PHOTOS.tr, "s1-tr")}
-          ${polaroidImg(SLIDE1_PHOTOS.mtl, "s1-mtl")}
-          ${polaroidImg(SLIDE1_PHOTOS.mtr, "s1-mtr")}
-          ${polaroidImg(SLIDE1_PHOTOS.mbl, "s1-mbl")}
-          ${polaroidImg(SLIDE1_PHOTOS.mbr, "s1-mbr")}
-          ${polaroidImg(SLIDE1_PHOTOS.bl, "s1-bl")}
-          ${polaroidImg(SLIDE1_PHOTOS.br, "s1-br")}
-          <img class="slide-layer layer-middle" src="${assetPath(SLIDE1_LAYERS.middle)}" alt="Slide 1 Middle" crossorigin="anonymous" />
-          <img class="slide-layer layer-top" src="${assetPath(SLIDE1_LAYERS.top)}" alt="Slide 1 Top" crossorigin="anonymous" />
-        </div>
-      `;
-    }
-
     function buildSlide2HTML() {
       return `
         <div class="photo-slide-stage">
@@ -658,7 +608,6 @@
     }
 
     function getSlideHTML(num) {
-      if (num === 1) return buildSlide1HTML();
       if (num === 2) return buildSlide2HTML();
       if (num <= 6) return `<img class="slide-photo" src="${getSlidePath(num)}" alt="Slide ${num}" crossorigin="anonymous" />`;
       return buildSlide7HTML(currentMember);
@@ -747,9 +696,14 @@
       btn.disabled = true;
       statusNote.textContent = `Preparing Slide ${currentSlide}...`;
       try {
-        if (currentSlide === 1 || currentSlide === 2) {
-          const blob = await renderSlideCompositeBlob(currentSlide);
-          triggerDownload(blob, `Slide ${currentSlide} - photos.png`);
+        if (currentSlide === 1) {
+          const res = await fetch(getSlidePath(1));
+          if (!res.ok) throw new Error("Missing Slide 1.png");
+          const blob = await res.blob();
+          triggerDownload(blob, "Slide 1.png");
+        } else if (currentSlide === 2) {
+          const blob = await renderSlideCompositeBlob(2);
+          triggerDownload(blob, "Slide 2 - photos.png");
         } else if (currentSlide <= 6) {
           const res = await fetch(getSlidePath(currentSlide));
           const blob = await res.blob();
@@ -760,7 +714,7 @@
         }
         statusNote.textContent = `Saved Slide ${currentSlide}!`;
       } catch (err) {
-        statusNote.textContent = "Could not download this slide—check that all layer and photo files are in the repo root.";
+        statusNote.textContent = "Could not download this slide—check that Slide 1.png and asset files are in the repo root.";
       } finally {
         btn.disabled = false;
       }
@@ -773,7 +727,9 @@
       try {
         const zip = new JSZip();
 
-        const s1Blob = await renderSlideCompositeBlob(1);
+        const s1Res = await fetch(getSlidePath(1));
+        if (!s1Res.ok) throw new Error("Missing Slide 1.png");
+        const s1Blob = await s1Res.blob();
         zip.file("Slide 1.png", s1Blob);
 
         const s2Blob = await renderSlideCompositeBlob(2);
@@ -793,7 +749,7 @@
         triggerDownload(zipBlob, `Sweat-and-Supper-2026-${currentMember}.zip`);
         statusNote.textContent = "Downloaded all 7 slides!";
       } catch (err) {
-        statusNote.textContent = `ZIP error: ${err.message}. Verify the layer and photo files are in the repo root.`;
+        statusNote.textContent = `ZIP error: ${err.message}. Verify Slide 1.png and slide assets are in the repo root.`;
       } finally {
         btn.disabled = false;
       }
