@@ -229,56 +229,6 @@
       display: block;
     }
 
-    /* Slide 2 Layered Stage */
-    .photo-slide-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .slide-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      pointer-events: none;
-    }
-
-    .layer-bottom { z-index: 1; }
-    .polaroid-slot {
-      position: absolute;
-      z-index: 2;
-      overflow: hidden;
-      border-radius: 3px;
-      pointer-events: none;
-      background: #F5EFE6;
-    }
-
-    .polaroid-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-      transform-origin: center center;
-      display: block;
-    }
-
-    /* Slide 2: 3x3 Monthly Polaroids (April–December) */
-    .s2-apr { left: 7.4%;  top: 25.0%; width: 24.4%; height: 11.4%; transform: rotate(-1.2deg); }
-    .s2-may { left: 37.8%; top: 25.0%; width: 24.4%; height: 11.4%; transform: rotate(0.6deg); }
-    .s2-jun { left: 68.2%; top: 25.0%; width: 24.4%; height: 11.4%; transform: rotate(1.4deg); }
-
-    .s2-jul { left: 7.4%;  top: 47.4%; width: 24.4%; height: 11.4%; transform: rotate(-1.0deg); }
-    .s2-aug { left: 37.8%; top: 47.4%; width: 24.4%; height: 11.4%; transform: rotate(0.5deg); }
-    .s2-sep { left: 68.2%; top: 47.4%; width: 24.4%; height: 11.4%; transform: rotate(1.2deg); }
-
-    .s2-oct { left: 7.4%;  top: 69.8%; width: 24.4%; height: 11.4%; transform: rotate(-1.2deg); }
-    .s2-nov { left: 37.8%; top: 69.8%; width: 24.4%; height: 11.4%; transform: rotate(0.4deg); }
-    .s2-dec { left: 68.2%; top: 69.8%; width: 24.4%; height: 11.4%; transform: rotate(1.4deg); }
-
     /* Dynamic Slide 7 */
     .slide7-canvas {
       width: 100%;
@@ -458,27 +408,17 @@
     </section>
   </div>
 
-  <!-- Offscreen 1080x1920 renderer for composite PNG exports -->
+  <!-- Offscreen 1080x1920 renderer for Slide 7 PNG export -->
   <div id="exportStageWrapper" aria-hidden="true"></div>
 
   <script>
     const assetPath = (filename) => encodeURI(filename);
-    const getSlidePath = (num) => {
-      if (num === 1) return assetPath("Slide 1.png");
-      return assetPath(`Slide ${num}.jpeg`);
+    const getSlideFile = (num) => {
+      if (num === 1) return "Slide 1.png";
+      if (num === 2) return "Slide 2.png";
+      return `Slide ${num}.jpeg`;
     };
-
-    const SLIDE2_PHOTOS = {
-      apr: "April Group - Reformer Pilates - Sunset Core.jpg",
-      may: "May Group - Boxing - Churchill Boxing.jpeg",
-      jun: "June Group - Spin - Aviator Nation RIDE.jpg",
-      jul: "July Group - Yoga with Courtney and Melissa.jpg",
-      aug: "August Group - Pvolve.jpeg",
-      sep: "September Group - Aqua Aerobics with Katie W.jpg",
-      oct: "October Group - Barre - The Bar Method.jpg",
-      nov: "November Group - Butt Workout - BÜNDA.jpg",
-      dec: "December Group - Aerial Fitness - AIR.jpeg"
-    };
+    const getSlidePath = (num) => assetPath(getSlideFile(num));
 
     const WORKOUT_PREDICTIONS = {
       aerial: { title: "Indoor Bouldering", reason: "Aerial Fitness sparked big heights—time to test your grip on the wall." },
@@ -546,27 +486,6 @@
       selectEl.appendChild(opt);
     });
 
-    function polaroidImg(filename, className) {
-      return `<div class="polaroid-slot ${className}"><img src="${assetPath(filename)}" alt="" crossorigin="anonymous" /></div>`;
-    }
-
-    function buildSlide2HTML() {
-      return `
-        <div class="photo-slide-stage">
-          <img class="slide-layer layer-bottom" src="${getSlidePath(2)}" alt="Slide 2" crossorigin="anonymous" />
-          ${polaroidImg(SLIDE2_PHOTOS.apr, "s2-apr")}
-          ${polaroidImg(SLIDE2_PHOTOS.may, "s2-may")}
-          ${polaroidImg(SLIDE2_PHOTOS.jun, "s2-jun")}
-          ${polaroidImg(SLIDE2_PHOTOS.jul, "s2-jul")}
-          ${polaroidImg(SLIDE2_PHOTOS.aug, "s2-aug")}
-          ${polaroidImg(SLIDE2_PHOTOS.sep, "s2-sep")}
-          ${polaroidImg(SLIDE2_PHOTOS.oct, "s2-oct")}
-          ${polaroidImg(SLIDE2_PHOTOS.nov, "s2-nov")}
-          ${polaroidImg(SLIDE2_PHOTOS.dec, "s2-dec")}
-        </div>
-      `;
-    }
-
     function buildSlide7HTML(name) {
       const m = MEMBERS[name];
       const wp = WORKOUT_PREDICTIONS[m.wKey];
@@ -607,12 +526,6 @@
       `;
     }
 
-    function getSlideHTML(num) {
-      if (num === 2) return buildSlide2HTML();
-      if (num <= 6) return `<img class="slide-photo" src="${getSlidePath(num)}" alt="Slide ${num}" crossorigin="anonymous" />`;
-      return buildSlide7HTML(currentMember);
-    }
-
     function renderProgress() {
       progressRow.innerHTML = "";
       for (let i = 1; i <= 7; i++) {
@@ -631,19 +544,20 @@
     function renderSlide() {
       slideCounter.textContent = `Slide ${currentSlide} of 7`;
       renderProgress();
-      storyStage.innerHTML = getSlideHTML(currentSlide);
+
+      if (currentSlide <= 6) {
+        storyStage.innerHTML = `<img class="slide-photo" src="${getSlidePath(currentSlide)}" alt="Slide ${currentSlide}" crossorigin="anonymous" />`;
+      } else {
+        storyStage.innerHTML = buildSlide7HTML(currentMember);
+      }
+
       document.getElementById("prevBtn").disabled = currentSlide === 1;
       document.getElementById("nextBtn").textContent = currentSlide === 7 ? "REPLAY ↻" : "NEXT →";
     }
 
-    async function renderSlideCompositeBlob(num) {
-      exportStageWrapper.innerHTML = getSlideHTML(num);
+    async function renderSlide7Blob() {
+      exportStageWrapper.innerHTML = buildSlide7HTML(currentMember);
       const target = exportStageWrapper.firstElementChild;
-      const imgs = Array.from(target.querySelectorAll("img"));
-      await Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((res) => {
-        img.onload = res;
-        img.onerror = res;
-      })));
       const canvas = await html2canvas(target, {
         width: 1080,
         height: 1920,
@@ -696,25 +610,19 @@
       btn.disabled = true;
       statusNote.textContent = `Preparing Slide ${currentSlide}...`;
       try {
-        if (currentSlide === 1) {
-          const res = await fetch(getSlidePath(1));
-          if (!res.ok) throw new Error("Missing Slide 1.png");
+        if (currentSlide <= 6) {
+          const filename = getSlideFile(currentSlide);
+          const res = await fetch(assetPath(filename));
+          if (!res.ok) throw new Error(`Missing ${filename}`);
           const blob = await res.blob();
-          triggerDownload(blob, "Slide 1.png");
-        } else if (currentSlide === 2) {
-          const blob = await renderSlideCompositeBlob(2);
-          triggerDownload(blob, "Slide 2 - photos.png");
-        } else if (currentSlide <= 6) {
-          const res = await fetch(getSlidePath(currentSlide));
-          const blob = await res.blob();
-          triggerDownload(blob, `Slide ${currentSlide}.jpeg`);
+          triggerDownload(blob, filename);
         } else {
-          const blob = await renderSlideCompositeBlob(7);
+          const blob = await renderSlide7Blob();
           triggerDownload(blob, `Slide 7 - ${currentMember}.png`);
         }
         statusNote.textContent = `Saved Slide ${currentSlide}!`;
       } catch (err) {
-        statusNote.textContent = "Could not download this slide—check that Slide 1.png and asset files are in the repo root.";
+        statusNote.textContent = `Could not download this slide—check that ${getSlideFile(currentSlide)} is in the repo root.`;
       } finally {
         btn.disabled = false;
       }
@@ -727,29 +635,22 @@
       try {
         const zip = new JSZip();
 
-        const s1Res = await fetch(getSlidePath(1));
-        if (!s1Res.ok) throw new Error("Missing Slide 1.png");
-        const s1Blob = await s1Res.blob();
-        zip.file("Slide 1.png", s1Blob);
-
-        const s2Blob = await renderSlideCompositeBlob(2);
-        zip.file("Slide 2.png", s2Blob);
-
-        for (let i = 3; i <= 6; i++) {
-          const res = await fetch(getSlidePath(i));
-          if (!res.ok) throw new Error(`Missing Slide ${i}.jpeg`);
+        for (let i = 1; i <= 6; i++) {
+          const filename = getSlideFile(i);
+          const res = await fetch(assetPath(filename));
+          if (!res.ok) throw new Error(`Missing ${filename}`);
           const blob = await res.blob();
-          zip.file(`Slide ${i}.jpeg`, blob);
+          zip.file(filename, blob);
         }
 
-        const s7Blob = await renderSlideCompositeBlob(7);
+        const s7Blob = await renderSlide7Blob();
         zip.file(`Slide 7 - ${currentMember}.png`, s7Blob);
 
         const zipBlob = await zip.generateAsync({ type: "blob" });
         triggerDownload(zipBlob, `Sweat-and-Supper-2026-${currentMember}.zip`);
         statusNote.textContent = "Downloaded all 7 slides!";
       } catch (err) {
-        statusNote.textContent = `ZIP error: ${err.message}. Verify Slide 1.png and slide assets are in the repo root.`;
+        statusNote.textContent = `ZIP error: ${err.message}. Verify Slide 1.png, Slide 2.png, and Slide 3.jpeg–Slide 6.jpeg are in the repo root.`;
       } finally {
         btn.disabled = false;
       }
