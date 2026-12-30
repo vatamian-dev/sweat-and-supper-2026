@@ -254,7 +254,7 @@
       overflow: hidden;
       border-radius: 3px;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.25);
+      background: #F5EFE6;
     }
     .layer-middle { z-index: 3; }
     .layer-top    { z-index: 4; }
@@ -262,20 +262,20 @@
     .polaroid-slot img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
+      object-fit: contain;
+      object-position: center center;
       display: block;
     }
 
-    /* Slide 1: 8 Polaroid slots tuned to inner frame windows */
-    .s1-tl  { left: 3.5%;  top: 3.2%;  width: 40.5%; height: 12.8%; transform: rotate(-4.2deg); }
-    .s1-tr  { left: 55.5%; top: 3.2%;  width: 40.5%; height: 12.8%; transform: rotate(4.2deg); }
-    .s1-mtl { left: 4.2%;  top: 40.5%; width: 40.5%; height: 11.5%; transform: rotate(-3.2deg); }
-    .s1-mtr { left: 54.8%; top: 41.5%; width: 40.5%; height: 11.5%; transform: rotate(3.2deg); }
-    .s1-mbl { left: 3.2%;  top: 59.8%; width: 41.0%; height: 11.8%; transform: rotate(-3.5deg); }
-    .s1-mbr { left: 54.0%; top: 61.2%; width: 41.5%; height: 11.8%; transform: rotate(3.5deg); }
-    .s1-bl  { left: 3.2%;  top: 79.8%; width: 40.5%; height: 11.8%; transform: rotate(-4.2deg); }
-    .s1-br  { left: 55.2%; top: 80.5%; width: 40.5%; height: 11.8%; transform: rotate(5.0deg); }
+    /* Slide 1: 8 Polaroid photo slots tuned to match Slide 1 Middle.png */
+    .s1-tl  { left: 2.2%;  top: 2.2%;  width: 43.2%; height: 15.8%; transform: rotate(-6.2deg); }
+    .s1-tr  { left: 53.8%; top: 2.2%;  width: 43.5%; height: 16.0%; transform: rotate(5.8deg); }
+    .s1-mtl { left: 2.6%;  top: 39.2%; width: 43.8%; height: 14.4%; transform: rotate(-5.4deg); }
+    .s1-mtr { left: 52.8%; top: 40.6%; width: 44.0%; height: 14.4%; transform: rotate(5.2deg); }
+    .s1-mbl { left: 2.0%;  top: 58.6%; width: 43.8%; height: 14.6%; transform: rotate(-5.6deg); }
+    .s1-mbr { left: 52.4%; top: 60.0%; width: 44.2%; height: 14.6%; transform: rotate(5.4deg); }
+    .s1-bl  { left: 1.6%;  top: 78.6%; width: 43.2%; height: 14.8%; transform: rotate(-6.0deg); }
+    .s1-br  { left: 54.0%; top: 79.4%; width: 43.6%; height: 15.0%; transform: rotate(6.4deg); }
 
     /* Slide 2: 3x3 Monthly Polaroids (April–December) */
     .s2-apr { left: 7.4%;  top: 25.0%; width: 24.4%; height: 11.4%; transform: rotate(-1.2deg); }
