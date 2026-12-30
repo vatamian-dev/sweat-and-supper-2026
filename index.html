@@ -229,7 +229,7 @@
       display: block;
     }
 
-    /* Photo-Populated Slide Stages */
+    /* Layered Slide Stages */
     .photo-slide-stage {
       position: relative;
       width: 100%;
@@ -237,23 +237,27 @@
       overflow: hidden;
     }
 
-    .photo-slide-stage > img.slide-photo {
-      position: relative;
-      z-index: 1;
+    .slide-layer {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
     }
 
+    .layer-bottom { z-index: 1; }
     .polaroid-slot {
       position: absolute;
       z-index: 2;
       overflow: hidden;
       border-radius: 3px;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.25);
     }
+    .layer-middle { z-index: 3; }
+    .layer-top    { z-index: 4; }
 
     .polaroid-slot img {
       width: 100%;
@@ -263,15 +267,15 @@
       display: block;
     }
 
-    /* Slide 1: 8 Polaroid slots (tune slightly if needed after previewing) */
-    .s1-tl  { left: 1.5%;  top: 1.6%;  width: 44.5%; height: 15.8%; transform: rotate(-4deg); }
-    .s1-tr  { left: 53.5%; top: 1.6%;  width: 44.5%; height: 15.8%; transform: rotate(4deg); }
-    .s1-mtl { left: 2.0%;  top: 39.2%; width: 44.5%; height: 14.5%; transform: rotate(-3deg); }
-    .s1-mtr { left: 52.5%; top: 40.5%; width: 44.5%; height: 14.5%; transform: rotate(3deg); }
-    .s1-mbl { left: 1.5%;  top: 58.6%; width: 44.0%; height: 14.5%; transform: rotate(-3.5deg); }
-    .s1-mbr { left: 52.0%; top: 59.8%; width: 45.0%; height: 14.5%; transform: rotate(3.5deg); }
-    .s1-bl  { left: 1.2%;  top: 78.2%; width: 43.5%; height: 14.8%; transform: rotate(-4deg); }
-    .s1-br  { left: 53.2%; top: 79.0%; width: 44.0%; height: 14.8%; transform: rotate(5deg); }
+    /* Slide 1: 8 Polaroid slots tuned to inner frame windows */
+    .s1-tl  { left: 3.5%;  top: 3.2%;  width: 40.5%; height: 12.8%; transform: rotate(-4.2deg); }
+    .s1-tr  { left: 55.5%; top: 3.2%;  width: 40.5%; height: 12.8%; transform: rotate(4.2deg); }
+    .s1-mtl { left: 4.2%;  top: 40.5%; width: 40.5%; height: 11.5%; transform: rotate(-3.2deg); }
+    .s1-mtr { left: 54.8%; top: 41.5%; width: 40.5%; height: 11.5%; transform: rotate(3.2deg); }
+    .s1-mbl { left: 3.2%;  top: 59.8%; width: 41.0%; height: 11.8%; transform: rotate(-3.5deg); }
+    .s1-mbr { left: 54.0%; top: 61.2%; width: 41.5%; height: 11.8%; transform: rotate(3.5deg); }
+    .s1-bl  { left: 3.2%;  top: 79.8%; width: 40.5%; height: 11.8%; transform: rotate(-4.2deg); }
+    .s1-br  { left: 55.2%; top: 80.5%; width: 40.5%; height: 11.8%; transform: rotate(5.0deg); }
 
     /* Slide 2: 3x3 Monthly Polaroids (April–December) */
     .s2-apr { left: 7.4%;  top: 25.0%; width: 24.4%; height: 11.4%; transform: rotate(-1.2deg); }
@@ -299,9 +303,7 @@
       justify-content: space-between;
     }
 
-    .s7-header {
-      text-align: center;
-    }
+    .s7-header { text-align: center; }
 
     .s7-title {
       margin: 0;
@@ -361,23 +363,10 @@
       margin-bottom: 4px;
     }
 
-    .s7-headline {
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 3px;
-    }
+    .s7-headline { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+    .s7-body { font-size: 10.5px; line-height: 1.35; color: #2B2338; }
 
-    .s7-body {
-      font-size: 10.5px;
-      line-height: 1.35;
-      color: #2B2338;
-    }
-
-    .s7-footer-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .s7-footer-nav { display: flex; justify-content: space-between; gap: 10px; }
 
     .s7-nav-pill {
       flex: 1;
@@ -390,12 +379,7 @@
       font-weight: 800;
     }
 
-    .nav-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .nav-controls,
     .export-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -413,20 +397,9 @@
       cursor: pointer;
     }
 
-    .btn-export.single {
-      background: var(--butter);
-      color: var(--ink);
-    }
-
-    .btn-export.zip {
-      background: var(--coral);
-      color: #fff;
-    }
-
-    .btn-export:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+    .btn-export.single { background: var(--butter); color: var(--ink); }
+    .btn-export.zip { background: var(--coral); color: #fff; }
+    .btn-export:disabled { opacity: 0.6; cursor: wait; }
 
     .status-note {
       font-size: 12px;
@@ -445,10 +418,7 @@
       pointer-events: none;
     }
 
-    #exportStageWrapper .slide7-canvas {
-      padding: 96px 68px 78px;
-      background-size: 42px 42px;
-    }
+    #exportStageWrapper .slide7-canvas { padding: 96px 68px 78px; background-size: 42px 42px; }
     #exportStageWrapper .s7-title { font-size: 62px; }
     #exportStageWrapper .s7-name-pill { font-size: 32px; padding: 12px 34px; margin-top: 18px; }
     #exportStageWrapper .s7-stitch { margin: 34px 0; padding: 34px; border-radius: 52px; gap: 24px; outline-width: 5px; outline-offset: -20px; }
@@ -503,10 +473,15 @@
   <div id="exportStageWrapper" aria-hidden="true"></div>
 
   <script>
-    // Static slide filenames in repo root: Slide 1.jpeg ... Slide 6.jpeg
-    const getSlidePath = (num) => encodeURI(`Slide ${num}.jpeg`);
+    const assetPath = (filename) => encodeURI(filename);
+    const getSlidePath = (num) => assetPath(`Slide ${num}.jpeg`);
 
-    // GitHub-hosted photo filenames for Slide 1 (8 Polaroids)
+    const SLIDE1_LAYERS = {
+      bottom: "Slide 1 Bottom.jpeg",
+      middle: "Slide 1 Middle.png",
+      top:    "Slide 1 Top.png"
+    };
+
     const SLIDE1_PHOTOS = {
       tl:  "June Group - Spin - Aviator Nation RIDE.jpg",
       tr:  "May Group - Boxing - Churchill Boxing.jpeg",
@@ -518,7 +493,6 @@
       br:  "December Candid.jpeg"
     };
 
-    // GitHub-hosted photo filenames for Slide 2 (April–December Polaroids)
     const SLIDE2_PHOTOS = {
       apr: "April Group - Reformer Pilates - Sunset Core.jpg",
       may: "May Group - Boxing - Churchill Boxing.jpeg",
@@ -598,13 +572,13 @@
     });
 
     function polaroidImg(filename, className) {
-      return `<div class="polaroid-slot ${className}"><img src="${encodeURI(filename)}" alt="" crossorigin="anonymous" /></div>`;
+      return `<div class="polaroid-slot ${className}"><img src="${assetPath(filename)}" alt="" crossorigin="anonymous" /></div>`;
     }
 
     function buildSlide1HTML() {
       return `
         <div class="photo-slide-stage">
-          <img class="slide-photo" src="${getSlidePath(1)}" alt="Slide 1" crossorigin="anonymous" />
+          <img class="slide-layer layer-bottom" src="${assetPath(SLIDE1_LAYERS.bottom)}" alt="Slide 1 Bottom" crossorigin="anonymous" />
           ${polaroidImg(SLIDE1_PHOTOS.tl, "s1-tl")}
           ${polaroidImg(SLIDE1_PHOTOS.tr, "s1-tr")}
           ${polaroidImg(SLIDE1_PHOTOS.mtl, "s1-mtl")}
@@ -613,6 +587,8 @@
           ${polaroidImg(SLIDE1_PHOTOS.mbr, "s1-mbr")}
           ${polaroidImg(SLIDE1_PHOTOS.bl, "s1-bl")}
           ${polaroidImg(SLIDE1_PHOTOS.br, "s1-br")}
+          <img class="slide-layer layer-middle" src="${assetPath(SLIDE1_LAYERS.middle)}" alt="Slide 1 Middle" crossorigin="anonymous" />
+          <img class="slide-layer layer-top" src="${assetPath(SLIDE1_LAYERS.top)}" alt="Slide 1 Top" crossorigin="anonymous" />
         </div>
       `;
     }
@@ -620,7 +596,7 @@
     function buildSlide2HTML() {
       return `
         <div class="photo-slide-stage">
-          <img class="slide-photo" src="${getSlidePath(2)}" alt="Slide 2" crossorigin="anonymous" />
+          <img class="slide-layer layer-bottom" src="${getSlidePath(2)}" alt="Slide 2" crossorigin="anonymous" />
           ${polaroidImg(SLIDE2_PHOTOS.apr, "s2-apr")}
           ${polaroidImg(SLIDE2_PHOTOS.may, "s2-may")}
           ${polaroidImg(SLIDE2_PHOTOS.jun, "s2-jun")}
@@ -777,7 +753,7 @@
         }
         statusNote.textContent = `Saved Slide ${currentSlide}!`;
       } catch (err) {
-        statusNote.textContent = "Could not download this slide—check that all photo files are in the repo root.";
+        statusNote.textContent = "Could not download this slide—check that all layer and photo files are in the repo root.";
       } finally {
         btn.disabled = false;
       }
@@ -810,7 +786,7 @@
         triggerDownload(zipBlob, `Sweat-and-Supper-2026-${currentMember}.zip`);
         statusNote.textContent = "Downloaded all 7 slides!";
       } catch (err) {
-        statusNote.textContent = `ZIP error: ${err.message}. Verify the photo files are in the repo root.`;
+        statusNote.textContent = `ZIP error: ${err.message}. Verify the layer and photo files are in the repo root.`;
       } finally {
         btn.disabled = false;
       }
