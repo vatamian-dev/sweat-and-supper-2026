@@ -374,18 +374,24 @@
       letter-spacing: 0.02em;
     }
 
-    .nav-controls,
-    .export-controls {
+    .nav-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
+    .export-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
     .btn-export {
-      padding: 12px 14px;
+      padding: 11px 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
+      line-height: 1.2;
       border: 2px solid var(--ink);
       border-radius: 16px;
       box-shadow: 0 4px 0 var(--ink);
@@ -393,6 +399,7 @@
     }
 
     .btn-export.single { background: var(--butter); color: var(--ink); }
+    .btn-export.crew { background: var(--violet); color: #fff; }
     .btn-export.video { background: var(--coral); color: #fff; }
     .btn-export:disabled { opacity: 0.6; cursor: wait; }
 
@@ -452,6 +459,7 @@
 
       <div class="export-controls">
         <button id="saveCurrentBtn" class="btn-export single" type="button">Save This Slide</button>
+        <button id="exportCrewVideoBtn" class="btn-export crew" type="button">Export Slides 1–6 Video</button>
         <button id="exportVideoBtn" class="btn-export video" type="button">Export Story Video</button>
       </div>
 
@@ -623,7 +631,6 @@
       canvas.height = H;
       const ctx = canvas.getContext("2d");
 
-      // Cream dotted-grid background
       ctx.fillStyle = "#FBF6EE";
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = "rgba(31, 23, 42, 0.16)";
@@ -635,7 +642,6 @@
         }
       }
 
-      // 7-segment progress bar
       const barGap = 14;
       const barMarginX = 46;
       const barW = (W - barMarginX * 2 - barGap * 6) / 7;
@@ -645,7 +651,6 @@
         ctx.fill();
       }
 
-      // Header
       ctx.fillStyle = "#1F172A";
       ctx.textAlign = "center";
       ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
@@ -668,7 +673,6 @@
       ctx.fillStyle = "#1F172A";
       ctx.fillText(pillText, W / 2, pillY + 43);
 
-      // Outer stitched scrapbook card
       const boxX = 42;
       const boxY = 278;
       const boxW = W - boxX * 2;
@@ -693,7 +697,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 4 Pastel cards
       const cards = [
         {
           bg: "#FFF8D6",
@@ -785,7 +788,6 @@
         cursorY += cardH + gap;
       });
 
-      // Tape strips on top
       drawTape(ctx, boxX + 26, boxY - 22, 162, 46, -11, "#FF9C94");
       drawTape(ctx, boxX + boxW - 188, boxY - 22, 162, 46, 11, "#C5B6FF");
       drawTape(ctx, boxX + 44, boxY + boxH - 24, 162, 46, 8, "#FFE678");
@@ -852,6 +854,69 @@
         "video/webm"
       ];
       return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
+    }
+
+    async function exportStoryVideo({ includeSlide7, filenamePrefix, button }) {
+      const mimeType = pickVideoMimeType();
+      if (!mimeType) {
+        statusNote.textContent = "Video recording isn't supported in this browser—try 'Share All 7 Slides (Mobile Sheet)' or save slides individually.";
+        return;
+      }
+
+      const totalSlides = includeSlide7 ? 7 : 6;
+      button.disabled = true;
+      statusNote.textContent = `Rendering Slides 1–${totalSlides} for story video...`;
+      try {
+        const frames = [];
+        for (let i = 1; i <= 6; i++) {
+          frames.push(await loadImage(getSlidePath(i)));
+        }
+        if (includeSlide7) {
+          frames.push(await renderSlide7Canvas(currentMember));
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext("2d");
+
+        const stream = canvas.captureStream(30);
+        const chunks = [];
+        const recorder = new MediaRecorder(stream, { mimeType });
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+
+        const stopped = new Promise((resolve) => {
+          recorder.onstop = resolve;
+        });
+
+        recorder.start();
+        const slideDurationMs = 3800;
+
+        for (let i = 0; i < frames.length; i++) {
+          statusNote.textContent = `Recording Slide ${i + 1} of ${totalSlides}...`;
+          ctx.fillStyle = "#FBF6EE";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height);
+          await new Promise((r) => setTimeout(r, slideDurationMs));
+        }
+
+        recorder.stop();
+        await stopped;
+
+        const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+        const blob = new Blob(chunks, { type: mimeType });
+        triggerDownload(blob, `${filenamePrefix}.${ext}`);
+        statusNote.textContent = includeSlide7
+          ? `Story video ready (.${ext})! Upload it straight to Instagram Stories.`
+          : `Slides 1–6 video ready (.${ext})! Tag everyone on Instagram so they can repost.`;
+      } catch (err) {
+        statusNote.textContent = `Video export failed: ${err.message}.`;
+      } finally {
+        button.disabled = false;
+      }
     }
 
     function renderProgress() {
@@ -933,63 +998,20 @@
       }
     });
 
-    document.getElementById("exportVideoBtn").addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      const mimeType = pickVideoMimeType();
-      if (!mimeType) {
-        statusNote.textContent = "Video recording isn't supported in this browser—try 'Share All 7 Slides (Mobile Sheet)' or save slides individually.";
-        return;
-      }
+    document.getElementById("exportCrewVideoBtn").addEventListener("click", (e) => {
+      exportStoryVideo({
+        includeSlide7: false,
+        filenamePrefix: "Sweat-and-Supper-2026-Crew-Slides-1-6",
+        button: e.currentTarget
+      });
+    });
 
-      btn.disabled = true;
-      statusNote.textContent = "Rendering slides for story video...";
-      try {
-        const frames = [];
-        for (let i = 1; i <= 6; i++) {
-          frames.push(await loadImage(getSlidePath(i)));
-        }
-        frames.push(await renderSlide7Canvas(currentMember));
-
-        const canvas = document.createElement("canvas");
-        canvas.width = 1080;
-        canvas.height = 1920;
-        const ctx = canvas.getContext("2d");
-
-        const stream = canvas.captureStream(30);
-        const chunks = [];
-        const recorder = new MediaRecorder(stream, { mimeType });
-
-        recorder.ondataavailable = (ev) => {
-          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
-        };
-
-        const stopped = new Promise((resolve) => {
-          recorder.onstop = resolve;
-        });
-
-        recorder.start();
-        const slideDurationMs = 3800;
-
-        for (let i = 0; i < frames.length; i++) {
-          statusNote.textContent = `Recording Slide ${i + 1} of 7...`;
-          ctx.fillStyle = "#FBF6EE";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(frames[i], 0, 0, canvas.width, canvas.height);
-          await new Promise((r) => setTimeout(r, slideDurationMs));
-        }
-
-        recorder.stop();
-        await stopped;
-
-        const ext = mimeType.includes("mp4") ? "mp4" : "webm";
-        const blob = new Blob(chunks, { type: mimeType });
-        triggerDownload(blob, `Sweat-and-Supper-2026-${currentMember}.${ext}`);
-        statusNote.textContent = `Story video ready (.${ext})! Upload it straight to Instagram Stories.`;
-      } catch (err) {
-        statusNote.textContent = `Video export failed: ${err.message}.`;
-      } finally {
-        btn.disabled = false;
-      }
+    document.getElementById("exportVideoBtn").addEventListener("click", (e) => {
+      exportStoryVideo({
+        includeSlide7: true,
+        filenamePrefix: `Sweat-and-Supper-2026-${currentMember}`,
+        button: e.currentTarget
+      });
     });
 
     document.getElementById("shareSlidesBtn").addEventListener("click", async (e) => {
