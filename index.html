@@ -232,7 +232,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 16px 15px 18px;
+      padding: 12px 12px 14px;
       background-color: var(--cream);
       background-image: radial-gradient(rgba(31, 23, 42, 0.15) 1.25px, transparent 1.25px);
       background-size: 16px 16px;
@@ -244,13 +244,13 @@
     .s7-bars {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-bottom: 14px;
+      gap: 4px;
+      margin-bottom: 10px;
       flex-shrink: 0;
     }
 
     .s7-bar {
-      height: 5px;
+      height: 4.5px;
       border-radius: 999px;
       background: rgba(31, 23, 42, 0.16);
     }
@@ -264,12 +264,12 @@
       text-align: center;
       z-index: 2;
       flex-shrink: 0;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .s7-title {
       margin: 0;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.02em;
@@ -278,36 +278,38 @@
 
     .s7-name-pill {
       display: inline-block;
-      margin-top: 8px;
-      padding: 5px 16px;
+      margin-top: 6px;
+      padding: 4px 14px;
       background: #fff;
       border: 2px solid var(--ink);
       border-radius: 999px;
-      box-shadow: 0 3px 0 var(--ink);
-      font-size: 12.5px;
+      box-shadow: 0 2.5px 0 var(--ink);
+      font-size: 11.5px;
       font-weight: 800;
     }
 
     .s7-stitch {
       position: relative;
       flex: 1;
-      padding: 16px 13px;
+      min-height: 0;
+      padding: 11px 10px;
       background: var(--card-cream);
-      border-radius: 22px;
+      border-radius: 20px;
       border: 2px solid var(--ink);
-      box-shadow: 0 6px 0 var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
       outline: 2px dashed var(--stitch);
-      outline-offset: -7px;
+      outline-offset: -6px;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
-      gap: 11px;
+      justify-content: space-between;
+      gap: 7px;
+      overflow: hidden;
     }
 
     .s7-tape {
       position: absolute;
-      width: 64px;
-      height: 19px;
+      width: 56px;
+      height: 16px;
       opacity: 0.92;
       border-radius: 2px;
       z-index: 3;
@@ -315,20 +317,22 @@
       box-shadow: 0 1px 2px rgba(31, 23, 42, 0.08);
     }
 
-    .s7-tape.t-tl { background: #FF9C94; top: -8px; left: 16px; transform: rotate(-11deg); }
-    .s7-tape.t-tr { background: #C5B6FF; top: -8px; right: 16px; transform: rotate(11deg); }
-    .s7-tape.t-bl { background: #FFE678; bottom: -8px; left: 22px; transform: rotate(8deg); }
-    .s7-tape.t-br { background: #A7F3D0; bottom: -8px; right: 22px; transform: rotate(-8deg); }
+    .s7-tape.t-tl { background: #FF9C94; top: -6px; left: 14px; transform: rotate(-11deg); }
+    .s7-tape.t-tr { background: #C5B6FF; top: -6px; right: 14px; transform: rotate(11deg); }
+    .s7-tape.t-bl { background: #FFE678; bottom: -6px; left: 20px; transform: rotate(8deg); }
+    .s7-tape.t-br { background: #A7F3D0; bottom: -6px; right: 20px; transform: rotate(-8deg); }
 
     .s7-card {
-      border-radius: 16px;
-      padding: 14px 15px;
+      flex: 0 1 auto;
+      min-height: 0;
+      border-radius: 14px;
+      padding: 9px 12px;
       border: 2px solid var(--ink);
-      box-shadow: 0 3px 0 var(--ink);
+      box-shadow: 0 2.5px 0 var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 5px;
+      gap: 3px;
     }
 
     .s7-card.att { background: var(--yellow-bg); }
@@ -339,32 +343,32 @@
     .s7-tag {
       display: inline-block;
       align-self: flex-start;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--ink);
       color: #fff;
     }
 
     .s7-headline {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.15;
       letter-spacing: -0.01em;
     }
 
     .s7-body {
-      font-size: 11.4px;
-      line-height: 1.42;
+      font-size: 10px;
+      line-height: 1.28;
       color: #2B2338;
     }
 
     .s7-meta {
-      margin-top: 2px;
-      font-size: 10px;
+      margin-top: 1px;
+      font-size: 9px;
       font-weight: 700;
       color: #5A5168;
       letter-spacing: 0.02em;
